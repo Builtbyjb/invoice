@@ -12,7 +12,6 @@ export class UserRepository {
     }
 
     public async findUserByEmail(email: string): Promise<UserEntry | null> {
-        // Todo: DB select could error
         const result = await this.db.select()
             .from(users)
             .where(and(eq(users.email, email), eq(users.deleted, false)))

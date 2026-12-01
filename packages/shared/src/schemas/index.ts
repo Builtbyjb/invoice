@@ -32,12 +32,12 @@ export const FeedBackSchema = S.Struct({
     description: S.String,
 });
 
-/*---------- Client Schemas -------- */
 export const URLQuerySchema = S.Struct({
     page: S.Finite.pipe(S.withConstructorDefault(Effect.succeed(1))),
     size: S.Finite.pipe(S.withConstructorDefault(Effect.succeed(10))),
 });
 
+/*---------- Client Schemas -------- */
 export const ClientRequestSchema = S.Struct({
     name: S.NonEmptyString,
     email: S.String,
@@ -64,20 +64,13 @@ export const ClientSchema = S.Struct({
 export const ClientListSchema = S.Array(ClientSchema)
 
 /*---------- Invoice Schemas -------*/
-export const InvoiceQuerySchema = S.Struct({
-    clientID: S.NullOr(S.String),
-    invoiceID: S.NullOr(S.String),
-    page: S.NullOr(S.Finite).pipe(S.withConstructorDefault(Effect.succeed(1))),
-    size: S.NullOr(S.Finite).pipe(S.withConstructorDefault(Effect.succeed(10))),
-});
-
 export const ClientInfoSchema = S.Struct({
     name: S.String,
-    email: S.String,
-    phone: S.String,
-    address: S.String,
-    city: S.String,
-    country: S.String,
+    email: S.NullOr(S.String),
+    phone: S.NullOr(S.String),
+    address: S.NullOr(S.String),
+    city: S.NullOr(S.String),
+    country: S.NullOr(S.String),
 });
 
 export enum InvoiceStatus {

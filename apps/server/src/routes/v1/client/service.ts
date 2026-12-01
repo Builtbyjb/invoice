@@ -5,7 +5,7 @@ import {
     Client,
     QueryResult,
     Invoice,
-    URLQuery,
+    type URLQuery,
     InvoiceListSchema,
     ClientRequest
 } from "@invoice/shared";

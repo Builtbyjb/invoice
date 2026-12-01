@@ -1,120 +1,72 @@
 import { Hono } from "hono";
-import type { ENV, TokenPayload } from "@/lib/types";
-import type { FetchedInvoices, Invoice } from "@/lib/types/invoice-types";
-import { zValidator } from "@hono/zod-validator";
-import { NodePgDatabase } from "drizzle-orm/node-postgres";
-import { InvoiceFormSchema } from "@/lib/zod-schema/invoice-zod-schema";
-import planAccessMiddleware from "@/middleware/plan-access";
-import authMiddleware from "@/middleware/authentication";
-import { handleZodValidate } from "@/lib/utils";
+import type { TokenPayload } from "@/lib/types";
+import { effectValidator } from "@hono/effect-validator";
+// import planAccessMiddleware from "@/middleware/plan-access";
+import { AuthMiddlewareContext, authMiddleware } from "@/middleware/authentication";
 import {
-    fetchOrgInvoicesPage,
-    getInvoiceById,
-    createInvoiceRecord,
-    updateInvoiceRecord,
-    softDeleteInvoice,
-} from "./service";
-import { InvoiceQuerySchema } from "@/lib/zod-schema/invoice-zod-schema";
-import { fetchClientInvoicesPage } from "../client/service";
+    URLQuerySchema,
+    type URLQuery,
+    InvoiceRequestSchema,
+    type InvoiceRequest
+} from "@invoice/shared";
+import { InvoiceContext, invoiceMiddleware } from "./middleware";
 
-const invoiceRouteV1 = new Hono<{
-    Bindings: ENV;
-    Variables: { db: NodePgDatabase; jwtPayload: TokenPayload };
-}>().basePath("/invoices");
-
-invoiceRouteV1.use("*", authMiddleware());
+const invoiceRouteV1 = new Hono<InvoiceContext & AuthMiddlewareContext>()
+invoiceRouteV1.use(authMiddleware);
+invoiceRouteV1.use(invoiceMiddleware)
 
 // Get all invoices for an organization
-invoiceRouteV1.get(
-    "/",
-    zValidator("query", InvoiceQuerySchema, (result, c) => {
-        return handleZodValidate(result, c);
-    }),
-    async (c) => {
-        const db = c.get("db");
-        const jwt = c.get("jwtPayload");
-        const query = c.req.valid("query");
+invoiceRouteV1.get("/", effectValidator("query", URLQuerySchema), async (c) => {
+    const jwt = c.get("jwt");
+    const query = c.req.valid("query") as URLQuery;
+    const service = c.var.service;
 
-        let result: FetchedInvoices = {
-            data: [],
-            meta: {
-                totalCount: 0,
-                totalPages: 0,
-                currentPage: 0,
-                perPage: 0,
-            },
-        };
+    const result = await service.getOrgInvoices(jwt.currentOrgID, query)
 
-        if (query.clientID && !query.invoiceID) {
-            result = await fetchClientInvoicesPage(db, query.clientID, query.page, query.size);
-        } else if (!query.clientID && !query.invoiceID) {
-            result = await fetchOrgInvoicesPage(db, jwt.currentOrgID, query.page, query.size);
-        }
-
-        return c.json(
-            {
-                message: "Invoices fetched",
-                data: result.data,
-                meta: result.meta,
-            },
-            200,
-        );
-    },
-);
+    return c.json({ message: "Invoices fetched", data: result.data, meta: result.meta }, 200);
+});
 
 // Get a single invoice
 invoiceRouteV1.get("/:invoiceID", async (c) => {
-    const db = c.get("db");
     const id = c.req.param("invoiceID");
+    const service = c.var.service
 
-    const invoice = await getInvoiceById(db, id);
-    if (!invoice) return c.json({ message: "Invoice not found" }, 404);
+    const result = await service.getInvoice(id)
 
-    return c.json({ message: "Invoice fetched successfully", invoice }, 200);
+    return c.json({ message: "Invoice fetched successfully", data: result }, 200);
 });
 
 invoiceRouteV1.post(
     "/create",
-    planAccessMiddleware(),
-    zValidator("json", InvoiceFormSchema, (result, c) => {
-        return handleZodValidate(result, c);
-    }),
+    // planAccessMiddleware(),
+    effectValidator("json", InvoiceRequestSchema),
     async (c) => {
-        const db = c.get("db");
-        const data = c.req.valid("json");
+        const request = c.req.valid("json") as InvoiceRequest;
         const jwt = c.get("jwtPayload") as TokenPayload;
+        const service = c.var.service
 
-        if (!data.clientID) return c.json({ message: "Client ID is required" }, 400);
-
-        const result = await createInvoiceRecord(db, data, jwt.currentOrgID);
-        if (!result) return c.json({ message: "Error creating invoice" }, 404);
+        const result = await service.createInvoice(jwt.currentOrgID, request)
 
         return c.json({ message: "Invoice created", data: result }, 200);
     },
 );
 
-invoiceRouteV1.put(
-    "/:invoiceID/edit",
-    zValidator("json", InvoiceFormSchema, (result, c) => {
-        return handleZodValidate(result, c);
-    }),
-    async (c) => {
-        const invoiceID = c.req.param("invoiceID");
-        const db = c.get("db");
-        const data = c.req.valid("json");
+invoiceRouteV1.put("/:invoiceID/edit", effectValidator("json", InvoiceRequestSchema), async (c) => {
+    const invoiceID = c.req.param("invoiceID");
+    const request = c.req.valid("json") as InvoiceRequest;
+    const service = c.var.service
 
-        const result = await updateInvoiceRecord(db, invoiceID, data);
-        if (!result) return c.json({ message: "Error updating invoices" }, 400);
+    const result = await service.updateInvoice(invoiceID, request)
 
-        return c.json({ message: "Invoice Updated", data: result }, 200);
-    },
+    return c.json({ message: "Invoice Updated", data: result }, 200);
+},
 );
 
 invoiceRouteV1.delete("/:invoiceID/delete", async (c) => {
     const invoiceID = c.req.param("invoiceID");
-    const db = c.get("db");
+    const service = c.var.service
 
-    await softDeleteInvoice(db, invoiceID);
+    await service.deleteInvoice(invoiceID)
 
     return c.json({ message: "Invoice deleted" }, 200);
 });

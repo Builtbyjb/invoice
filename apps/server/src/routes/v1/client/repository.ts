@@ -45,7 +45,7 @@ export class ClientRepository {
     public async createClientByOrgID(orgID: number, request: ClientRequest): Promise<
         ClientEntry | null
     > {
-        const result = this.db
+        const result = await this.db
             .insert(clients)
             .values({
                 id: crypto.randomUUID(),
@@ -68,7 +68,7 @@ export class ClientRepository {
     public async updateClientByID(clientID: string, request: ClientRequest): Promise<
         ClientEntry | null
     > {
-        const result = this.db
+        const result = await this.db
             .update(clients)
             .set({
                 name: request.name,

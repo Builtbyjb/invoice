@@ -1,20 +1,5 @@
 import type { Context } from "hono";
-import type { InvoiceNumber, InvoiceItem } from "@invoice/shared";
-
-export function getNewInvoiceNumber(invoiceNumber: InvoiceNumber): InvoiceNumber {
-    let year = 0;
-    let currentNumber = 0;
-
-    if (getCurrentYear() > invoiceNumber.year) {
-        year = getCurrentYear();
-        currentNumber = 1;
-    } else {
-        year = invoiceNumber.year;
-        currentNumber = invoiceNumber.currentNumber + 1;
-    }
-
-    return { year, currentNumber };
-}
+import type { InvoiceItem } from "@invoice/shared";
 
 export function getBlobURL(c: Context, key: string): string {
     return `${c.env.SERVER_URL}/api/v1/invoice/blobs/${key}`;

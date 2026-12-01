@@ -93,9 +93,7 @@ export const invoices = pgTable("invoices", {
     id: varchar("id").primaryKey(),
     organizationID: integer("organization_id").references(() => organizations.id),
     invoiceNumber: varchar("invoice_number").notNull(),
-    clientID: varchar("client_id")
-        .references(() => clients.id)
-        .notNull(),
+    clientID: varchar("client_id").references(() => clients.id).notNull(),
     clientName: varchar("client_name").notNull(),
     clientInfo: jsonb("client_info").$type<ClientInfo>().notNull(),
     issueDate: timestamp("issue_date", { withTimezone: true }).notNull(),
@@ -104,7 +102,7 @@ export const invoices = pgTable("invoices", {
     signature: varchar("signature"),
     taxRate: numeric("tax_rate").$type<number>().notNull().default(0),
     discount: numeric("discount").$type<number>().notNull().default(0),
-    items: jsonb("items").$type<InvoiceItem[]>().notNull().default([]),
+    items: jsonb("items").$type<readonly InvoiceItem[]>().notNull().default([]),
     notes: varchar("notes"),
     currency: varchar("currency").notNull(),
     paymentDate: timestamp("payment_date", { withTimezone: true }),

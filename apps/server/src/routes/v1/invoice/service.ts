@@ -1,149 +1,100 @@
-import { NodePgDatabase } from "drizzle-orm/node-postgres";
-import { eq, and, desc, sql } from "drizzle-orm";
-import { clients, invoices } from "@/db/schema";
-import { members, organizations } from "@/db/schema";
-import { getNewInvoiceNumber } from "@/lib/utils";
-// import type { TokenPayload } from "@/lib/types/shared-types";
-import type { FetchedInvoices, InvoiceDTO, InvoiceForm } from "@/lib/types/invoice-types";
-import { InvoiceListSchema, InvoiceSchema } from "@/lib/zod-schema/invoice-zod-schema";
-import { MAX_PAGE_SIZE } from "@/lib/constants";
-import { getClientById } from "../client/service";
+import { getCurrentYear } from "@/lib/utils";
+import { InvoiceListSchema, InvoiceSchema } from "@invoice/shared";
+import { InvoiceRepository } from "./repository";
+import {
+    Invoice,
+    QueryResult,
+    type URLQuery,
+    MAX_PAGE_SIZE,
+    type InvoiceRequest,
+    InvoiceNumber
+} from "@invoice/shared";
+import { Schema } from "effect";
+import { HTTPException } from "hono/http-exception";
+import { ClientRepository } from "../client/repository";
+import { OrgRepository } from "../organization/repository";
 
-export async function getOrganizationMember(db: NodePgDatabase, userID: number) {
-    return db.select().from(members).where(eq(members.userID, userID));
-}
+export class InvoiceService {
+    private readonly invoiceRepo: InvoiceRepository
+    private readonly clientRepo: ClientRepository
+    private readonly orgRepo: OrgRepository
 
-export async function getOrganizationById(db: NodePgDatabase, orgId: number) {
-    return db
-        .select()
-        .from(organizations)
-        .where(eq(organizations.id, orgId))
-        .then((result) => result[0]);
-}
+    constructor(
+        invoiceRepository: InvoiceRepository,
+        clientRepository: ClientRepository,
+        orgRepository: OrgRepository
+    ) {
+        this.invoiceRepo = invoiceRepository
+        this.clientRepo = clientRepository
+        this.orgRepo = orgRepository
+    }
 
-export async function fetchOrgInvoicesPage(
-    db: NodePgDatabase,
-    orgId: number,
-    page: number,
-    size: number,
-): Promise<FetchedInvoices> {
-    const baseWhere = and(eq(invoices.organizationID, orgId), eq(invoices.deleted, false));
-    const limit = Math.min(size, MAX_PAGE_SIZE);
-    const offset = (page - 1) * limit;
+    public async getOrgInvoices(orgID: number, query: URLQuery): Promise<
+        QueryResult<readonly Invoice[]>
+    > {
+        const limit = Math.min(query.size, MAX_PAGE_SIZE);
+        const offset = (query.page - 1) * limit;
 
-    const [totalCount, result] = await Promise.all([
-        db.$count(invoices, baseWhere),
-        db
-            .select()
-            .from(invoices)
-            .where(baseWhere)
-            .orderBy(desc(invoices.createdAt))
-            .limit(size)
-            .offset(offset),
-    ]);
+        const { result, totalCount } = await this.invoiceRepo
+            .findInvoicesByOrgID(orgID, limit, offset)
 
-    return {
-        data: InvoiceListSchema.parse(result),
-        meta: {
-            totalCount,
-            totalPages: Math.ceil(totalCount / limit),
-            currentPage: page,
-            perPage: limit,
-        },
-    };
-}
+        return {
+            data: Schema.decodeUnknownSync(InvoiceListSchema)(result),
+            meta: {
+                totalCount: totalCount,
+                totalPages: Math.ceil(totalCount / limit),
+                currentPage: query.page,
+                perPage: limit
+            }
+        }
+    }
 
-export async function getInvoiceById(db: NodePgDatabase, id: string): Promise<InvoiceDTO | null> {
-    const result = await db
-        .select()
-        .from(invoices)
-        .where(and(eq(invoices.id, id), eq(invoices.deleted, false)));
+    public async getInvoice(invoiceID: string): Promise<Invoice> {
+        const result = await this.invoiceRepo.findInvoiceByID(invoiceID)
 
-    if (result.length === 0) return null;
+        if (!result) throw new HTTPException(404, { message: "Invoice not found" })
 
-    return InvoiceSchema.parse(result[0]);
-}
+        return Schema.decodeUnknownSync(InvoiceSchema)(result)
+    }
 
-export async function createInvoiceRecord(
-    db: NodePgDatabase,
-    data: InvoiceForm,
-    orgID: number,
-): Promise<InvoiceDTO | null> {
-    if (!data.clientID) return null;
+    public async createInvoice(orgID: number, request: InvoiceRequest): Promise<Invoice> {
+        // Get organization and client info
+        const [org, client] = await Promise.all([
+            this.orgRepo.findOrgByID(orgID),
+            this.clientRepo.findClientByID(request.clientID)
+        ])
 
-    const [organization, client] = await Promise.all([
-        getOrganizationById(db, orgID),
-        getClientById(db, data.clientID),
-    ]);
+        if (!org) throw new HTTPException(404, { message: "Organization not found" })
+        if (!client) throw new HTTPException(404, { message: "Client not found" })
 
-    if (!organization) return null;
-    if (!client) return null;
+        const invoiceNumber = this.getInvoiceNumber(org.invoiceNumber)
+        const stringInvoiceNumber = "INV-" + invoiceNumber.year + "-" + invoiceNumber.currentNumber;
 
-    const newInvoiceNumber = getNewInvoiceNumber(organization.invoiceNumber);
-    const invoiceNumber = "INV-" + newInvoiceNumber.year + "-" + newInvoiceNumber.currentNumber;
+        const result = this.invoiceRepo.createInvoice(orgID, stringInvoiceNumber, client, request)
+        return Schema.decodeUnknownSync(InvoiceSchema)(result)
+    }
 
-    const invoice = await db
-        .insert(invoices)
-        .values({
-            id: crypto.randomUUID(),
-            organizationID: organization.id,
-            invoiceNumber: invoiceNumber,
-            clientID: data.clientID,
-            clientName: client.name,
-            clientInfo: {
-                email: client.email,
-                phone: client.phone,
-                address: client.address,
-                city: client.city,
-                country: client.country,
-            },
-            issueDate: data.issueDate,
-            dueDate: data.dueDate,
-            status: data.status,
-            signature: data.signature,
-            discount: data.discount,
-            taxRate: data.taxRate,
-            items: data.items,
-            notes: data.notes,
-            currency: data.currency,
-            paymentDate: null,
-        })
-        .returning();
+    public async updateInvoice(invoiceID: string, request: InvoiceRequest): Promise<Invoice> {
+        const result = await this.invoiceRepo.updateInvoiceByID(invoiceID, request)
+        return Schema.decodeUnknownSync(InvoiceSchema)(result)
+    }
 
-    await db
-        .update(organizations)
-        .set({ invoiceNumber: newInvoiceNumber })
-        .where(eq(organizations.id, orgID));
+    public async deleteInvoice(invoiceID: string) {
+        await this.invoiceRepo.deleteInvoiceByID(invoiceID)
+    }
 
-    return InvoiceSchema.parse(invoice[0]);
-}
+    private getInvoiceNumber(invoiceNumber: InvoiceNumber): InvoiceNumber {
+        let year = 0;
+        let currentNumber = 0;
 
-export async function updateInvoiceRecord(
-    db: NodePgDatabase,
-    invoiceID: string,
-    data: InvoiceForm,
-) {
-    const result = await db
-        .update(invoices)
-        .set({
-            issueDate: data.issueDate,
-            dueDate: data.dueDate,
-            status: data.status,
-            discount: data.discount,
-            taxRate: data.taxRate,
-            items: data.items,
-            signature: data.signature,
-            notes: data.notes,
-            currency: data.currency,
-        })
-        .where(and(eq(invoices.id, invoiceID), eq(invoices.deleted, false)))
-        .returning();
+        if (getCurrentYear() > invoiceNumber.year) {
+            year = getCurrentYear();
+            currentNumber = 1;
+        } else {
+            year = invoiceNumber.year;
+            currentNumber = invoiceNumber.currentNumber + 1;
+        }
 
-    if (result.length === 0) return null;
-
-    return InvoiceSchema.parse(result[0]);
-}
-
-export async function softDeleteInvoice(db: NodePgDatabase, invoiceId: string) {
-    await db.update(invoices).set({ deleted: true }).where(eq(invoices.id, invoiceId));
+        return { year, currentNumber };
+    }
 }

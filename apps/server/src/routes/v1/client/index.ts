@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { effectValidator } from '@hono/effect-validator'
-import { ClientRequestSchema, URLQuerySchema, URLQuery, ClientRequest } from "@invoice/shared";
+import { ClientRequestSchema, URLQuerySchema, type URLQuery, ClientRequest } from "@invoice/shared";
 import { authMiddleware, AuthMiddlewareContext } from "@/middleware/authentication";
 import { ClientContext, clientMiddleware } from "./middleware";
 
@@ -9,6 +9,7 @@ clientRouteV1.use(authMiddleware);
 clientRouteV1.use(clientMiddleware)
 
 clientRouteV1.get("/", effectValidator("query", URLQuerySchema), async (c) => {
+    // TODO: Name query to search clients by name??
     const query = c.req.valid("query") as URLQuery;
     const jwt = c.var.jwt;
     const service = c.var.service;
