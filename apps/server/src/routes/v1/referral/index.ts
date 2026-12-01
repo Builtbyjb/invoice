@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import type { ENV, TokenPayload } from "@/lib/types";
-import authMiddleware from "@/middleware/authentication";
+import { authMiddleware } from "@/middleware/authentication";
 import { NodePgDatabase } from "drizzle-orm/node-postgres";
 import { organizations } from "@/db/schema";
 import { eq, and, sql } from "drizzle-orm";
@@ -14,7 +14,7 @@ const referralRouteV1 = new Hono<{
     Variables: { db: NodePgDatabase; jwtPayload: TokenPayload };
 }>;
 
-referralRouteV1.use("*", authMiddleware());
+referralRouteV1.use(authMiddleware);
 
 const ReferralToggleSchema = z.object({
     referralEnabled: z.boolean(),
