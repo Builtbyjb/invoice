@@ -1,9 +1,8 @@
 import { MiddlewareHandler } from "hono";
 import type { TokenPayload, ENV } from "@/lib/types";
 import { NodePgDatabase } from "drizzle-orm/node-postgres";
-import { clients, invoices } from "@/db/schema";
 import { organizations } from "@/db/schema";
-import { eq, and, sql } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 
 // const MAX_INVOICE_COUNT = 5;
 

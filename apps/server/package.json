@@ -2,16 +2,15 @@
   "name": "server",
   "type": "module",
   "scripts": {
-    "dev:ios": "node scripts/dev.js",
-    "dev:web": "node scripts/dev.js",
     "dev": "wrangler dev --env dev",
-    "migrate": "node scripts/migrate.js",
     "deploy": "wrangler deploy --minify",
     "cf-typegen": "wrangler types --env-interface CloudflareBindings",
     "test:server": "vitest",
-    "test": "vitest"
+    "test": "vitest",
+    "lint": "oxlint"
   },
   "dependencies": {
+    "@hono/effect-validator": "^1.2.0",
     "@hono/zod-validator": "^0.4.3",
     "@invoice/shared": "workspace:*",
     "dotenv": "^17.4.2",

@@ -1,22 +1,26 @@
-# name: Deploy
-# on:
-#   push:
-#     branches: [main]
-#
-# jobs:
-#   deploy:
-#     runs-on: ubuntu-latest
-#     environment: production
-#     steps:
-#       - uses: actions/checkout@v4
-#       - uses: actions/setup-node@v4
-#         with:
-#           node-version: 22
-#           cache: npm
-#
-#       - name: Install dependencies
-#         run: npm install
-#
+name: Deploy
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    strategy:
+      matrix:
+        node-version: [24]
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install pnpm and Node.js
+        uses: pnpm/setup@fa36a5ef7dcdefc3a7cb25655c122e00cf6e636e # v3.1.2
+        with:
+          runtime: node@${{ matrix.node-version }}
+          cache: true
+
+      - name: Install dependencies
+        run: pnpm install
+
 #       - name: Apply D1 Migrations
 #         uses: cloudflare/wrangler-action@v3
 #         with:
