@@ -1,11 +1,9 @@
 import { clients, invoices } from "@/db/schema";
-import { users, organizations, payouts } from "@/db/schema";
-import { eq, and, sql } from "drizzle-orm";
+import { users, organizations } from "@/db/schema";
+import { eq, and } from "drizzle-orm";
 // import { getSubscriptionAmount } from "../routes/v1/referral/service";
 import { getDB } from "./db/utils";
 import { ENV } from "./lib/types";
-
-const REWARD = 0.05;
 
 /* Handles overdue invoice notifications */
 export async function invoiceNotify(env: ENV): Promise<any> {
@@ -62,7 +60,8 @@ export async function invoiceNotify(env: ENV): Promise<any> {
 }
 
 /* Creates a Paystack transfer recipient */
-async function createPaystackRecipient(bankDetails: any, env: ENV): Promise<string | null> {
+export async function createPaystackRecipient(bankDetails: any, env: ENV): Promise<string | null> {
+    console.log(env.ENV)
     try {
         const response = await fetch("https://api.paystack.co/transferrecipient", {
             method: "POST",
@@ -93,4 +92,5 @@ async function createPaystackRecipient(bankDetails: any, env: ENV): Promise<stri
 /* Handles referral rewards payout processing */
 export async function payout(env: ENV): Promise<any> {
     // TODO:
+    console.log(env.ENV)
 }

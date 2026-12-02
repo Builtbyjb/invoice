@@ -108,7 +108,7 @@ export default function AppSidebar({ ...props }: React.ComponentProps<typeof Sid
                       {item.icon}
                     </span>
                     <span className="text-sm font-medium">{item.title}</span>
-                    {item.badge && item.badge}
+                    {/*{item.badge && item.badge}*/}
                     {item.items && (
                       <ChevronRight
                         className="ml-auto h-3.5 w-3.5 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90 flex-shrink-0"

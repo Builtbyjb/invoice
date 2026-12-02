@@ -65,6 +65,8 @@ export class AuthService {
 
         const parsed = (await verify(tempAccessToken, c.env.JWT_SECRET, "HS256")) as TokenPayload;
 
+        if (parsed.otp !== otp) throw new HTTPException(403, { message: "Unauthorized Invalid OTP" })
+
         const basePayload: BaseTokenPayload = {
             userID: parsed.userID,
             firstname: parsed.firstname,

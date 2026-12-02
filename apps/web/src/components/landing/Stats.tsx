@@ -24,6 +24,8 @@ function StatItem({ value, prefix = "", suffix = "", label, decimals = 0, isVisi
     return suffix;
   };
 
+  const count = 0
+
   return (
     <div
       className="relative"
@@ -34,7 +36,7 @@ function StatItem({ value, prefix = "", suffix = "", label, decimals = 0, isVisi
       }}
     >
       <div className="text-4xl sm:text-5xl md:text-6xl font-bold font-mono tracking-tighter text-brand-ink tabular-nums mb-2">
-        {/*{prefix}{formatValue(count)}{getSuffix()}*/}
+        {prefix}{formatValue(count)}{getSuffix()}
       </div>
       <p className="text-xs font-mono font-bold tracking-widest uppercase text-brand-secondary">
         {label}

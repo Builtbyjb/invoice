@@ -1,6 +1,5 @@
-import type { MonthlyRevenue } from "@/lib/types";
-import type { Invoice } from "@/lib/invoice/types";
-import { calculateTotalAmount } from "@/lib/utils";
+import type { MonthlyRevenue, Invoice } from "@invoice/shared";
+// import { calculateTotalAmount } from "@/lib/utils";
 
 export class UserService {
 
@@ -25,18 +24,25 @@ export function getMonthlyRevenues(
         "Nov",
         "Dec",
     ];
-    const revenues = new Array(12).fill(0);
 
-    invoices.forEach((invoice) => {
-        if (invoice.status !== "paid" || invoice.currency !== currency || !invoice.paymentDate)
-            return;
+    console.log(monthNames)
+    console.log(invoices)
+    console.log(year)
+    console.log(currency)
 
-        const paymentDate = new Date(invoice.paymentDate);
-        if (paymentDate.getFullYear() !== year) return;
-
-        const month = paymentDate.getMonth();
-        revenues[month] += calculateTotalAmount(invoice.items, invoice.taxRate, invoice.discount);
-    });
-
-    return monthNames.map((month, index) => ({ month, amount: revenues[index] }));
+    return []
+    //     const revenues = new Array(12).fill(0);
+    //
+    //     invoices.forEach((invoice) => {
+    //         if (invoice.status !== "paid" || invoice.currency !== currency || !invoice.paymentDate)
+    //             return;
+    //
+    //         const paymentDate = new Date(invoice.paymentDate);
+    //         if (paymentDate.getFullYear() !== year) return;
+    //
+    //         const month = paymentDate.getMonth();
+    //         revenues[month] += calculateTotalAmount(invoice.items, invoice.taxRate, invoice.discount);
+    //     });
+    //
+    //     return monthNames.map((month, index) => ({ month, amount: revenues[index] }));
 }

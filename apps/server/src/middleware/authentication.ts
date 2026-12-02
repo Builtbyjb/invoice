@@ -1,4 +1,3 @@
-import { MiddlewareHandler } from "hono";
 import type { TokenPayload, ENV } from "@/lib/types";
 import { verify } from "hono/jwt";
 import { AuthService } from "@/routes/v1/auth/service";
