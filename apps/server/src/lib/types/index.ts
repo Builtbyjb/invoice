@@ -1,4 +1,3 @@
-import { ContentfulStatusCode } from "hono/utils/http-status";
 import type { JWTPayload } from "hono/utils/jwt/types";
 
 export type ENV = {
@@ -32,31 +31,3 @@ export type BaseTokenPayload = {
 };
 
 export type TokenPayload = JWTPayload & BaseTokenPayload;
-
-export type ReturnId = {
-    id: number | undefined;
-};
-
-export type MonthlyRevenue = {
-    month: string;
-    amount: number;
-};
-
-export type DashboardStats = {
-    paidCount: number;
-    sentCount: number;
-    overdueCount: number;
-    draftCount: number;
-};
-
-export type Dashboard = {
-    stats: DashboardStats;
-    monthlyRevenues: MonthlyRevenue[];
-};
-
-export type PaginationMetadata = {
-    totalCount: number;
-    totalPages: number;
-    currentPage: number;
-    perPage: number;
-};

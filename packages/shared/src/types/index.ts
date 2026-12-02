@@ -7,6 +7,8 @@ import {
     URLQuerySchema,
     ClientRequestSchema,
     InvoiceRequestSchema,
+    ReferralToggleRequestSchema,
+    PayoutMethodRequestSchema,
 } from "../schemas";
 
 export type Invoice = S.Schema.Type<typeof InvoiceSchema>;
@@ -16,6 +18,8 @@ export type Client = S.Schema.Type<typeof ClientSchema>;
 export type ClientRequest = S.Schema.Type<typeof ClientRequestSchema>;
 export type URLQuery = S.Schema.Type<typeof URLQuerySchema>;
 export type InvoiceRequest = S.Schema.Type<typeof InvoiceRequestSchema>
+export type ReferralToggleRequest = S.Schema.Type<typeof ReferralToggleRequestSchema>
+export type PayoutMethodRequest = S.Schema.Type<typeof PayoutMethodRequestSchema>
 
 export type InvoiceNumber = {
     currentNumber: number;
@@ -27,12 +31,52 @@ export type Country = {
     currency: string;
 };
 
+export type ReturnId = {
+    id: number | undefined;
+};
+
+export type MonthlyRevenue = {
+    month: string;
+    amount: number;
+};
+
+export type DashboardStats = {
+    paidCount: number;
+    sentCount: number;
+    overdueCount: number;
+    draftCount: number;
+};
+
+export type Dashboard = {
+    stats: DashboardStats;
+    monthlyRevenues: MonthlyRevenue[];
+};
+
+export type PaginationMetadata = {
+    totalCount: number;
+    totalPages: number;
+    currentPage: number;
+    perPage: number;
+};
+
 export type QueryResult<T> = {
     data: T;
-    meta: {
-        totalCount: number;
-        totalPages: number;
-        currentPage: number;
-        perPage: number;
-    }
+    meta: PaginationMetadata
+}
+
+export type Referral = {
+    referralEnabled: boolean;
+    referralCode: string | null;
+    totalReferrals: number;
+    activeReferrals: number;
+    totalEarnings: number;
+    payout: number;
+    currency: string;
+    payoutMethod: string | null
+    // payoutMethod: {
+    //     bankName: string,
+    //     accountHolderName: string,
+    //     accountNumber: string,
+    //     routingNumber: string | null,
+    // }
 }

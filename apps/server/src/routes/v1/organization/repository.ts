@@ -21,4 +21,40 @@ export class OrgRepository {
 
         return result
     }
+
+    public async referralCount(orgID: number): Promise<{
+        totalReferrals: number, activeReferrals: number
+    }> {
+
+        const [totalReferrals, activeReferrals] = await Promise.all([
+            this.db.$count(
+                organizations,
+                and(eq(organizations.referredBy, orgID), eq(organizations.deleted, false)),
+            ),
+
+            // TODO!!!!
+            this.db.$count(
+                organizations,
+                and(eq(organizations.referredBy, orgID), eq(organizations.deleted, false)),
+            ),
+        ])
+
+        return { totalReferrals, activeReferrals }
+    }
+
+    public async updateReferralCode(orgID: number, referralCode: string) {
+        await this.db
+            .update(organizations)
+            .set({ referralCode })
+            .where(eq(organizations.id, orgID))
+            .execute();
+    }
+
+    public async updateReferralEnabled(orgID: number, referralEnabled: boolean) {
+        await this.db
+            .update(organizations)
+            .set({ referralEnabled })
+            .where(and(eq(organizations.id, orgID), eq(organizations.deleted, false)))
+            .execute();
+    }
 }

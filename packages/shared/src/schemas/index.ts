@@ -121,3 +121,15 @@ export const InvoiceSchema = S.Struct({
 });
 
 export const InvoiceListSchema = S.Array(InvoiceSchema);
+
+/* Referral Schema */
+export const ReferralToggleRequestSchema = S.Struct({
+    referralEnabled: S.Boolean
+})
+
+export const PayoutMethodRequestSchema = S.Struct({
+    bankName: S.String,
+    accountHolderName: S.String,
+    accountNumber: S.String,
+    routingNumber: S.NullOr(S.String)
+})
