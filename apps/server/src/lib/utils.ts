@@ -5,13 +5,6 @@ export function getBlobURL(c: Context, key: string): string {
     return `${c.env.SERVER_URL}/api/v1/invoice/blobs/${key}`;
 }
 
-export function handleZodValidate(result: any, c: Context) {
-    if (!result.success) {
-        console.error(`Zod Validation Error: ${result.error}`);
-        return c.json({ message: "Zod Validation Error" }, 400);
-    }
-}
-
 export function fillTemplate(template: string, variables: Record<string, string>): string {
     return Object.entries(variables).reduce(
         (html, [key, value]) => html.replaceAll(`{{${key}}}`, value),

@@ -1,6 +1,23 @@
 import { Schema as S, Effect } from "effect";
 
-export const UserSchema = S.Struct({
+export const signinRequestSchema = S.Struct({
+    email: S.String,
+})
+
+export const otpRequestSchema = S.Struct({
+    code: S.String
+})
+
+export const signupRequestSchema = S.Struct({
+    firstname: S.String,
+    lastname: S.String,
+    email: S.String,
+    businessName: S.String,
+    country: S.String,
+    referral: S.NullOr(S.String)
+})
+
+export const UserUpdateRequestSchema = S.Struct({
     firstname: S.String,
     avatar: S.File,
 });
@@ -10,7 +27,7 @@ export const UserSettingSchema = S.Struct({
     avatarURL: S.NullOr(S.String),
 });
 
-export const BusinessSchema = S.Struct({
+export const BusinessUpdateRequestSchema = S.Struct({
     name: S.String,
     email: S.String,
     website: S.NullOr(S.String),
@@ -20,6 +37,30 @@ export const BusinessSchema = S.Struct({
     logo: S.File,
 });
 
+export const BusinessSettingSchema = S.Struct({
+    logoURL: S.NullOr(S.String),
+    name: S.String,
+    email: S.String,
+    website: S.String,
+    address: S.String,
+    city: S.String,
+    country: S.String
+})
+
+export const SubscriptionPlanSchema = S.Struct({
+    id: S.String,
+    planCode: S.String,
+    name: S.String,
+    description: S.String,
+    amount: S.Finite,
+    currency: S.String,
+    interval: S.String,
+    features: S.Array(S.String),
+    disabled: S.Boolean,
+    featured: S.Boolean,
+    cta: S.String
+})
+
 export const TopStatsSchema = S.Struct({
     totalRevenue: S.Finite,
     paidInvoices: S.Finite,
@@ -27,10 +68,15 @@ export const TopStatsSchema = S.Struct({
     totalClients: S.Finite,
 });
 
-export const FeedBackSchema = S.Struct({
+export const FeedBackRequestSchema = S.Struct({
     subject: S.NullOr(S.String),
     description: S.String,
 });
+
+export const DashboardRevenueQuerySchema = S.Struct({
+    year: S.Finite,
+    currency: S.NullOr(S.String)
+})
 
 export const URLQuerySchema = S.Struct({
     page: S.Finite.pipe(S.withConstructorDefault(Effect.succeed(1))),

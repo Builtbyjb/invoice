@@ -359,12 +359,9 @@ importers:
 
   apps/server:
     dependencies:
-      '@hono/effect-validator':
-        specifier: ^1.2.0
-        version: 1.2.0(effect@4.1.5)(hono@4.13.20)
-      '@hono/zod-validator':
-        specifier: ^0.4.3
-        version: 0.4.3(hono@4.13.20)(zod@4.6.7)
+      '@hono/standard-validator':
+        specifier: ^0.4.1
+        version: 0.4.1(@standard-schema/spec@1.1.0)(hono@4.13.20)
       '@invoice/shared':
         specifier: workspace:*
         version: link:../../packages/shared
@@ -1824,17 +1821,11 @@ packages:
   '@fontsource-variable/geist@5.3.0':
     resolution: {integrity: sha512-j0m+vLQuG5XAYoHtGCVu0spvlGreR3EzpECUVzkFmI1mTVnAO38l/NEPDCFgZ177JxzYJCLSmTQibIiYPilGrA==}
 
-  '@hono/effect-validator@1.2.0':
-    resolution: {integrity: sha512-PJTTVsF3bN/ld7w3g3rcWRzhbgn2wG4CcAtZpgGAz90DF3TLD5ByVkkRI3SK0HnbtPQKT2Ndng+bJvLwV1lZZQ==}
+  '@hono/standard-validator@0.4.1':
+    resolution: {integrity: sha512-Q0+1dgMKAXEvsmJ5FNoamwnfrf/I5JNnKn7WzfynH8nJlNe1lNOW1+vlKpEQZbrBLEgmxIeys6HjRotDvZzq+A==}
     peerDependencies:
-      effect: '>=3.10.0'
-      hono: '>=4.4.13'
-
-  '@hono/zod-validator@0.4.3':
-    resolution: {integrity: sha512-xIgMYXDyJ4Hj6ekm9T9Y27s080Nl9NXHcJkOvkXPhubOLj8hZkOL8pDnnXfvCf5xEE8Q4oMFenQUZZREUY2gqQ==}
-    peerDependencies:
-      hono: '>=3.9.0'
-      zod: ^3.19.1
+      '@standard-schema/spec': ^1.0.0
+      hono: '>=4.11.2'
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -9628,15 +9619,10 @@ snapshots:
 
   '@fontsource-variable/geist@5.3.0': {}
 
-  '@hono/effect-validator@1.2.0(effect@4.1.5)(hono@4.13.20)':
+  '@hono/standard-validator@0.4.1(@standard-schema/spec@1.1.0)(hono@4.13.20)':
     dependencies:
-      effect: 4.1.5
+      '@standard-schema/spec': 1.1.0
       hono: 4.13.20
-
-  '@hono/zod-validator@0.4.3(hono@4.13.20)(zod@4.6.7)':
-    dependencies:
-      hono: 4.13.20
-      zod: 4.6.7
 
   '@humanfs/core@0.19.2':
     dependencies:

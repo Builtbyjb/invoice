@@ -1,5 +1,6 @@
 import { OrgEntry } from "@/db/db-types";
 import { organizations } from "@/db/schema";
+import { BusinessUpdateRequest } from "@invoice/shared";
 import { and, eq } from "drizzle-orm";
 import { NodePgDatabase } from "drizzle-orm/node-postgres";
 
@@ -56,5 +57,23 @@ export class OrgRepository {
             .set({ referralEnabled })
             .where(and(eq(organizations.id, orgID), eq(organizations.deleted, false)))
             .execute();
+    }
+
+    public async updateBusinessSetting(
+        orgID: number,
+        blobURL: string | null,
+        request: BusinessUpdateRequest
+    ) {
+        await this.db
+            .update(organizations)
+            .set({
+                logoURL: blobURL || organizations.logoURL,
+                name: request.name,
+                address: request.address,
+                city: request.city,
+                country: request.country,
+                website: request.website,
+            })
+            .where(and(eq(organizations.id, orgID), eq(organizations.deleted, false)));
     }
 }

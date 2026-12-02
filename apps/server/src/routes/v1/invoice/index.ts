@@ -1,14 +1,10 @@
 import { Hono } from "hono";
 import type { TokenPayload } from "@/lib/types";
-import { effectValidator } from "@hono/effect-validator";
+import { sValidator } from "@hono/standard-validator";
+import { Schema } from "effect";
 // import planAccessMiddleware from "@/middleware/plan-access";
 import { AuthMiddlewareContext, authMiddleware } from "@/middleware/authentication";
-import {
-    URLQuerySchema,
-    type URLQuery,
-    InvoiceRequestSchema,
-    type InvoiceRequest
-} from "@invoice/shared";
+import { URLQuerySchema, InvoiceRequestSchema } from "@invoice/shared";
 import { InvoiceContext, invoiceMiddleware } from "./middleware";
 
 const invoiceRouteV1 = new Hono<InvoiceContext & AuthMiddlewareContext>()
@@ -16,9 +12,9 @@ invoiceRouteV1.use(authMiddleware);
 invoiceRouteV1.use(invoiceMiddleware)
 
 // Get all invoices for an organization
-invoiceRouteV1.get("/", effectValidator("query", URLQuerySchema), async (c) => {
+invoiceRouteV1.get("/", sValidator("query", Schema.toStandardSchemaV1(URLQuerySchema)), async (c) => {
     const jwt = c.get("jwt");
-    const query = c.req.valid("query") as URLQuery;
+    const query = c.req.valid("query");
     const service = c.var.service;
 
     const result = await service.getOrgInvoices(jwt.currentOrgID, query)
@@ -39,9 +35,9 @@ invoiceRouteV1.get("/:invoiceID", async (c) => {
 invoiceRouteV1.post(
     "/create",
     // planAccessMiddleware(),
-    effectValidator("json", InvoiceRequestSchema),
+    sValidator("json", Schema.toStandardSchemaV1(InvoiceRequestSchema)),
     async (c) => {
-        const request = c.req.valid("json") as InvoiceRequest;
+        const request = c.req.valid("json");
         const jwt = c.get("jwtPayload") as TokenPayload;
         const service = c.var.service
 
@@ -51,9 +47,9 @@ invoiceRouteV1.post(
     },
 );
 
-invoiceRouteV1.put("/:invoiceID/edit", effectValidator("json", InvoiceRequestSchema), async (c) => {
+invoiceRouteV1.put("/:invoiceID/edit", sValidator("json", Schema.toStandardSchemaV1(InvoiceRequestSchema)), async (c) => {
     const invoiceID = c.req.param("invoiceID");
-    const request = c.req.valid("json") as InvoiceRequest;
+    const request = c.req.valid("json");
     const service = c.var.service
 
     const result = await service.updateInvoice(invoiceID, request)

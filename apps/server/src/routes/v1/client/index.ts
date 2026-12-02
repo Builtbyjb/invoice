@@ -1,6 +1,7 @@
 import { Hono } from "hono";
-import { effectValidator } from '@hono/effect-validator'
-import { ClientRequestSchema, URLQuerySchema, type URLQuery, ClientRequest } from "@invoice/shared";
+import { sValidator } from "@hono/standard-validator";
+import { Schema } from "effect";
+import { ClientRequestSchema, URLQuerySchema } from "@invoice/shared";
 import { authMiddleware, AuthMiddlewareContext } from "@/middleware/authentication";
 import { ClientContext, clientMiddleware } from "./middleware";
 
@@ -8,9 +9,9 @@ const clientRouteV1 = new Hono<ClientContext & AuthMiddlewareContext>();
 clientRouteV1.use(authMiddleware);
 clientRouteV1.use(clientMiddleware)
 
-clientRouteV1.get("/", effectValidator("query", URLQuerySchema), async (c) => {
+clientRouteV1.get("/", sValidator("query", Schema.toStandardSchemaV1(URLQuerySchema)), async (c) => {
     // TODO: Name query to search clients by name??
-    const query = c.req.valid("query") as URLQuery;
+    const query = c.req.valid("query");
     const jwt = c.var.jwt;
     const service = c.var.service;
 
@@ -36,9 +37,9 @@ clientRouteV1.get("/:id", async (c) => {
 });
 
 // Get client invoices
-clientRouteV1.get("/:id/invoices", effectValidator("query", URLQuerySchema), async (c) => {
+clientRouteV1.get("/:id/invoices", sValidator("query", Schema.toStandardSchemaV1(URLQuerySchema)), async (c) => {
     const clientID = c.req.param("id");
-    const query = c.req.valid("query") as URLQuery;
+    const query = c.req.valid("query");
     const service = c.var.service;
 
     const result = await service.getClientInvoices(clientID, query);
@@ -53,8 +54,8 @@ clientRouteV1.get("/:id/invoices", effectValidator("query", URLQuerySchema), asy
     );
 });
 
-clientRouteV1.post("/create", effectValidator("json", ClientRequestSchema), async (c) => {
-    const request = c.req.valid("json") as ClientRequest;
+clientRouteV1.post("/create", sValidator("json", Schema.toStandardSchemaV1(ClientRequestSchema)), async (c) => {
+    const request = c.req.valid("json");
     const jwt = c.get("jwt");
     const service = c.var.service;
 
@@ -72,8 +73,8 @@ clientRouteV1.delete("/:id/delete", async (c) => {
     return c.json({ message: "Client Deleted" }, 200);
 });
 
-clientRouteV1.put("/:id/edit", effectValidator("json", ClientRequestSchema), async (c) => {
-    const request = c.req.valid("json") as ClientRequest;
+clientRouteV1.put("/:id/edit", sValidator("json", Schema.toStandardSchemaV1(ClientRequestSchema)), async (c) => {
+    const request = c.req.valid("json");
     const clientID = c.req.param("id");
     const service = c.var.service;
 

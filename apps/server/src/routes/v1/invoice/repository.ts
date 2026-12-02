@@ -1,7 +1,7 @@
-import { ClientEntry, InvoiceEntry } from "@/db/db-types";
+import type { ClientEntry, InvoiceEntry } from "@/db/db-types";
 import { invoices } from "@/db/schema";
-import { InvoiceRequest } from "@invoice/shared";
-import { and, desc, eq } from "drizzle-orm";
+import type { InvoiceRequest, InvoiceStats } from "@invoice/shared";
+import { and, desc, eq, sql } from "drizzle-orm";
 import { NodePgDatabase } from "drizzle-orm/node-postgres";
 
 export class InvoiceRepository {
@@ -121,5 +121,47 @@ export class InvoiceRepository {
 
     public async deleteInvoiceByID(invoiceID: string) {
         await this.db.update(invoices).set({ deleted: true }).where(eq(invoices.id, invoiceID))
+    }
+
+    public async getInvoiceStatsByOrgID(orgID: number): Promise<InvoiceStats> {
+        const invoiceStats: InvoiceStats = await this.db.transaction(async (tx) => {
+            const baseFilters = and(eq(invoices.organizationID, orgID), eq(invoices.deleted, false));
+
+            const [paidCount, sentCount, overdueCount, draftCount] = await Promise.all([
+                tx.$count(invoices, and(baseFilters, eq(invoices.status, "paid"))),
+                tx.$count(invoices, and(baseFilters, eq(invoices.status, "sent"))),
+                tx.$count(invoices, and(baseFilters, eq(invoices.status, "overdue"))),
+                tx.$count(invoices, and(baseFilters, eq(invoices.status, "draft"))),
+            ]);
+
+            return { paidCount, sentCount, overdueCount, draftCount };
+        });
+
+        return invoiceStats
+    }
+
+    public async findPaidInvoicesByOrgIDFilterByYearAndCurrency(
+        orgID: number,
+        year: number,
+        currency: string,
+    ): Promise<InvoiceEntry[]> {
+        const startOfYear = new Date(year, 0, 1);
+        const endOfYear = new Date(year, 11, 31, 23, 59, 59, 999);
+
+        const result = await this.db
+            .select()
+            .from(invoices)
+            .where(
+                and(
+                    eq(invoices.organizationID, orgID),
+                    eq(invoices.deleted, false),
+                    eq(invoices.status, "paid"),
+                    eq(invoices.currency, currency),
+                    sql` ${invoices.paymentDate} >= ${startOfYear}
+                        AND ${invoices.paymentDate} <= ${endOfYear}`,
+                ),
+            );
+
+        return result
     }
 }

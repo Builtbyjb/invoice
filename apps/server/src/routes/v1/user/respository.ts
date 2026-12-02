@@ -20,7 +20,18 @@ export class UserRepository {
         if (!result) return null
 
         return result
+    }
 
+    public async findUserByID(userID: number): Promise<UserEntry | null> {
+        const result = await this.db
+            .select()
+            .from(users)
+            .where(and(eq(users.id, userID), eq(users.deleted, false)))
+            .then((result) => result[0]);
+
+        if (!result) return null
+
+        return result
     }
 
     public async createSuperAdminUser(data: any): Promise<{ user: UserEntry; org: OrgEntry }> {
@@ -63,5 +74,10 @@ export class UserRepository {
         return { user, org }
     }
 
-
+    public async updateUserProfile(userID: number, blobURL: string | null, firstname: string) {
+        await this.db
+            .update(users)
+            .set({ avatarURL: blobURL || users.avatarURL, firstname: firstname })
+            .where(and(eq(users.id, userID), eq(users.deleted, false)));
+    }
 }

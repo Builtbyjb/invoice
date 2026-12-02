@@ -9,6 +9,10 @@ import {
     InvoiceRequestSchema,
     ReferralToggleRequestSchema,
     PayoutMethodRequestSchema,
+    DashboardRevenueQuerySchema,
+    UserUpdateRequestSchema,
+    BusinessUpdateRequestSchema,
+    FeedBackRequestSchema,
 } from "../schemas";
 
 export type Invoice = S.Schema.Type<typeof InvoiceSchema>;
@@ -20,6 +24,10 @@ export type URLQuery = S.Schema.Type<typeof URLQuerySchema>;
 export type InvoiceRequest = S.Schema.Type<typeof InvoiceRequestSchema>
 export type ReferralToggleRequest = S.Schema.Type<typeof ReferralToggleRequestSchema>
 export type PayoutMethodRequest = S.Schema.Type<typeof PayoutMethodRequestSchema>
+export type DashboardRevenueQuery = S.Schema.Type<typeof DashboardRevenueQuerySchema>
+export type UserUpdateRequest = S.Schema.Type<typeof UserUpdateRequestSchema>
+export type BusinessUpdateRequest = S.Schema.Type<typeof BusinessUpdateRequestSchema>
+export type FeedbackRequest = S.Schema.Type<typeof FeedBackRequestSchema>
 
 export type InvoiceNumber = {
     currentNumber: number;
@@ -40,7 +48,7 @@ export type MonthlyRevenue = {
     amount: number;
 };
 
-export type DashboardStats = {
+export type InvoiceStats = {
     paidCount: number;
     sentCount: number;
     overdueCount: number;
@@ -48,7 +56,7 @@ export type DashboardStats = {
 };
 
 export type Dashboard = {
-    stats: DashboardStats;
+    stats: InvoiceStats;
     monthlyRevenues: MonthlyRevenue[];
 };
 
@@ -79,4 +87,20 @@ export type Referral = {
     //     accountNumber: string,
     //     routingNumber: string | null,
     // }
+}
+
+export type Setting = {
+    user: {
+        avatarURL: string | null,
+        firstname: string | null,
+    },
+    business: {
+        logoURL: string | null,
+        name: string | null,
+        email: string | null,
+        website: string | null,
+        address: string | null,
+        city: string | null,
+        country: string | null
+    }
 }
