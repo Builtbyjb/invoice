@@ -9,6 +9,9 @@
     "lint": "turbo lint"
   },
   "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "oxlint": "^1.96.0",
     "turbo": "^2.11.7"
   },
@@ -23,8 +26,15 @@
     }
   },
   "dependencies": {
+    "@tanstack/react-form": "^1.33.5",
+    "@tanstack/react-query": "^5.108.3",
+    "date-fns": "^4.4.0",
+    "dotenv": "^18.0.10",
     "effect": "^4.1.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "typescript": "^7.0.2",
-    "zod": "^4.6.7"
+    "zod": "^4.6.7",
+    "zustand": "^5.1.0"
   }
 }
