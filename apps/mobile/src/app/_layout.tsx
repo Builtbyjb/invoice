@@ -13,7 +13,7 @@ import { darkColors, lightColors, useTheme } from '../constants/theme';
 import { queryClient, subscribeAppFocus } from '../lib/query/query-client';
 import { useAuthStore } from '../stores/auth-store';
 
-SplashScreen.preventAutoHideAsync().catch(() => {});
+SplashScreen.preventAutoHideAsync().catch(() => { });
 subscribeAppFocus();
 
 // Foreground presentation (Swift: willPresent → [.banner, .sound, .list, .badge]).
@@ -61,7 +61,7 @@ export default function RootLayout() {
   }, []);
 
   useEffect(() => {
-    if (state !== 'undefined') SplashScreen.hideAsync().catch(() => {});
+    if (state !== 'undefined') SplashScreen.hideAsync().catch(() => { });
   }, [state]);
 
   return (

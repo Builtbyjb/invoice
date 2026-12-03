@@ -31,7 +31,7 @@ export default function SignUpScreen() {
     lastName: "",
     email: "",
     businessName: "",
-    country: "United States",
+    country: "Canada",
     referral: "",
   };
 
