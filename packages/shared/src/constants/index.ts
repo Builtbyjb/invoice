@@ -14,5 +14,6 @@ export const MONTHS = [
     "Nov",
     "Dec",
 ];
-
 export const MAX_PAGE_SIZE = 100;
+export const OTP_LENGTH = 8;
+export const EMAIL_REGEX = /^[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;

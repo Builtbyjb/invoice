@@ -8,8 +8,8 @@ import { Icon } from '../../../../components/Icon';
 import { IconTile } from '../../../../components/IconTile';
 import { ScreenScrollView } from '../../../../components/ScreenScrollView';
 import { StatCard } from '../../../../components/StatCard';
-import { Text } from '../../../../components/Text';
-import { radii, useTheme, withAlpha } from '../../../../constants/theme';
+import { Text } from '../../../../shared/components/Text';
+import { radii, useTheme, withAlpha } from '../../../../shared/constants/theme';
 import { useRefreshOnFocus } from '../../../../hooks/useRefreshOnFocus';
 import { getReferral } from '../../../../lib/api/referral';
 import { formatCurrency } from '../../../../lib/format';
@@ -95,7 +95,7 @@ export default function ReferralScreen() {
               {/* TODO: wire Claim and Setup Payment Method once the backend supports payouts. */}
               <Pressable
                 accessibilityRole="button"
-                onPress={() => {}}
+                onPress={() => { }}
                 style={{ backgroundColor: colors.blue, borderRadius: radii.input, paddingVertical: 8, alignItems: 'center' }}
               >
                 <Text variant="subheadline" weight="600" color="#FFFFFF">
@@ -104,7 +104,7 @@ export default function ReferralScreen() {
               </Pressable>
               <Pressable
                 accessibilityRole="button"
-                onPress={() => {}}
+                onPress={() => { }}
                 style={{
                   backgroundColor: colors.tertiaryBackground,
                   borderRadius: radii.input,

@@ -1,21 +1,21 @@
 {
   "overrides": [
     {
-      "files": "**/*.{ts,js,mjs}",
+      "files": "*.{ts,js}",
       "options": {
         "tabWidth": 4,
         "printWidth": 100
       }
     },
     {
-      "files": "**/*.{tsx,jsx,mjs}",
+      "files": "*.{tsx,jsx}",
       "options": {
         "tabWidth": 2,
         "printWidth": 120
       }
     },
     {
-      "files": "**/*.{json,jsonc}",
+      "files": "*.{json,jsonc}",
       "options": {
         "tabWidth": 2
       }

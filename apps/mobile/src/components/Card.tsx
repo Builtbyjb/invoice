@@ -1,6 +1,6 @@
 import { View, type ViewProps } from 'react-native';
 
-import { radii, useTheme } from '../constants/theme';
+import { radii, useTheme } from '../shared/constants/theme';
 
 export function Card({ style, ...rest }: ViewProps) {
   const { colors } = useTheme();

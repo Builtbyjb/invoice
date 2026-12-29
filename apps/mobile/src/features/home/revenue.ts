@@ -1,4 +1,4 @@
-import type { ThemeColors } from "../../constants/theme";
+import type { ThemeColors } from "../../shared/constants/theme";
 import type { MonthlyRevenue } from "../../schemas/dashboard";
 
 import { LIFETIME } from "./hooks";

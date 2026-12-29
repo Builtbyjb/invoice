@@ -1,7 +1,7 @@
 import { ActivityIndicator, View } from 'react-native';
 
 import { StatCard } from '../../components/StatCard';
-import { radii, useTheme } from '../../constants/theme';
+import { radii, useTheme } from '../../shared/constants/theme';
 import type { DashboardStats } from '../../schemas/dashboard';
 
 import { useDashboardStats } from './hooks';

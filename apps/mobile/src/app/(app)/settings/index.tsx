@@ -4,9 +4,9 @@ import { Alert, Pressable, ScrollView, View } from 'react-native';
 
 import { FormSection } from '../../../components/FormSection';
 import { Icon } from '../../../components/Icon';
-import { Text } from '../../../components/Text';
-import type { SFName } from '../../../constants/icons';
-import { useTheme } from '../../../constants/theme';
+import { Text } from '../../../shared/components/Text';
+import type { SFName } from '../../../shared/constants/icons';
+import { useTheme } from '../../../shared/constants/theme';
 import { useAuthStore } from '../../../stores/auth-store';
 
 const ROWS: { title: string; icon: SFName; href: Href }[] = [

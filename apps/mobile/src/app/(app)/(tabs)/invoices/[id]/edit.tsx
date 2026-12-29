@@ -1,6 +1,6 @@
 import { useLocalSearchParams } from 'expo-router';
 
-import { EmptyState } from '../../../../../components/EmptyState';
+import { EmptyState } from '../../../../../shared/components/EmptyState';
 import { LoadingView } from '../../../../../components/LoadingView';
 import { useInvoice } from '../../../../../features/invoices/hooks';
 import { InvoiceForm } from '../../../../../features/invoices/InvoiceForm';

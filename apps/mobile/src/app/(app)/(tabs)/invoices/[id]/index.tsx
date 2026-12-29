@@ -2,10 +2,10 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Alert, Platform } from 'react-native';
 
-import { EmptyState } from '../../../../../components/EmptyState';
+import { EmptyState } from '../../../../../shared/components/EmptyState';
 import { HeaderButtonGroup, HeaderIconButton } from '../../../../../components/HeaderIconButton';
 import { LoadingView } from '../../../../../components/LoadingView';
-import { useTheme } from '../../../../../constants/theme';
+import { useTheme } from '../../../../../shared/constants/theme';
 import { useDeleteInvoice, useInvoice } from '../../../../../features/invoices/hooks';
 import { InvoiceDetail } from '../../../../../features/invoices/InvoiceDetail';
 import { generateInvoicePdf, shareInvoicePdf } from '../../../../../features/invoices/pdf/generate';

@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { useState } from "react";
+import { Pressable, View } from "react-native";
 
-import { radii, useTheme } from '../../constants/theme';
+import { radii, useTheme } from "../../shared/constants/theme";
 
-import { Icon } from '../Icon';
-import { SelectSheet, type SelectOption } from '../SelectSheet';
-import { Text } from '../Text';
-import { FieldError } from './FieldError';
+import { Icon } from "../Icon";
+import { SelectSheet, type SelectOption } from "../SelectSheet";
+import { Text } from "../Text";
+import { FieldError } from "./FieldError";
 
 type Props<T extends string> = {
   /** Sheet title, and the row label in `row` variant. */
@@ -20,7 +20,7 @@ type Props<T extends string> = {
    * `boxed`: gray6 box below a label (sign-up Country).
    * `row`: "Label ........ Value ⌄" row inside a FormSection (invoice Status/Currency).
    */
-  variant?: 'boxed' | 'row';
+  variant?: "boxed" | "row";
   label?: string;
   required?: boolean;
   testID?: string;
@@ -33,7 +33,7 @@ export function SelectField<T extends string>({
   onChange,
   searchable,
   error,
-  variant = 'row',
+  variant = "row",
   label,
   required,
   testID,
@@ -54,11 +54,11 @@ export function SelectField<T extends string>({
     />
   );
 
-  if (variant === 'boxed') {
+  if (variant === "boxed") {
     return (
       <View style={{ gap: 4 }}>
         {label ? (
-          <View style={{ flexDirection: 'row', gap: 4 }}>
+          <View style={{ flexDirection: "row", gap: 4 }}>
             <Text variant="footnote" weight="600" color={colors.gray}>
               {label}
             </Text>
@@ -75,8 +75,8 @@ export function SelectField<T extends string>({
           accessibilityLabel={`${label ?? title}: ${selectedLabel}`}
           onPress={() => setOpen(true)}
           style={({ pressed }) => ({
-            flexDirection: 'row',
-            alignItems: 'center',
+            flexDirection: "row",
+            alignItems: "center",
             gap: 6,
             padding: 12,
             borderRadius: radii.input,
@@ -103,8 +103,8 @@ export function SelectField<T extends string>({
         accessibilityLabel={`${title}: ${selectedLabel}`}
         onPress={() => setOpen(true)}
         style={({ pressed }) => ({
-          flexDirection: 'row',
-          alignItems: 'center',
+          flexDirection: "row",
+          alignItems: "center",
           minHeight: 44,
           paddingHorizontal: 16,
           opacity: pressed ? 0.6 : 1,

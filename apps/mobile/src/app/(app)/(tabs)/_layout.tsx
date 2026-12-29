@@ -1,6 +1,6 @@
 import { NativeTabs } from 'expo-router/unstable-native-tabs';
 
-import { useTheme } from '../../../constants/theme';
+import { useTheme } from '../../../shared/constants/theme';
 
 /** Port of ContentView's TabView. Each tab folder has its own Stack. */
 export default function TabsLayout() {

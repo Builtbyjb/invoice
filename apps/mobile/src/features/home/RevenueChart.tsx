@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, View, type LayoutChangeEvent } from 'react-native';
 import { BarChart } from 'react-native-gifted-charts';
 
-import { EmptyState } from '../../components/EmptyState';
+import { EmptyState } from '../../shared/components/EmptyState';
 import { Icon } from '../../components/Icon';
 import { SelectSheet, toOptions } from '../../components/SelectSheet';
-import { Text } from '../../components/Text';
-import { radii, typography, useTheme } from '../../constants/theme';
-import { tokenStore } from '../../lib/auth/token-store';
+import { Text } from '../../shared/components/Text';
+import { radii, typography, useTheme } from '../../shared/constants/theme';
+import { tokenStore } from '../../stores/token-store';
 import type { MonthlyRevenue } from '../../schemas/dashboard';
 
 import { LIFETIME, useMonthlyRevenue } from './hooks';

@@ -4,7 +4,7 @@ import { WebView } from 'react-native-webview';
 import { HeaderIconButton } from '../../../components/HeaderIconButton';
 import { SheetHeader } from '../../../components/SheetHeader';
 import { TextButton } from '../../../components/TextButton';
-import { useTheme } from '../../../constants/theme';
+import { useTheme } from '../../../shared/constants/theme';
 
 type Props = {
   uri: string | null;

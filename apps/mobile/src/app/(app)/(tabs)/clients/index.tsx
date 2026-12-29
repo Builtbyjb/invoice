@@ -2,11 +2,11 @@ import { router, Stack } from 'expo-router';
 import { useState } from 'react';
 import { FlatList, RefreshControl, View } from 'react-native';
 
-import { EmptyState } from '../../../../components/EmptyState';
+import { EmptyState } from '../../../../shared/components/EmptyState';
 import { FloatingSearchBar } from '../../../../components/FloatingSearchBar';
 import { HeaderButtonGroup, HeaderIconButton } from '../../../../components/HeaderIconButton';
 import { LoadingView } from '../../../../components/LoadingView';
-import { useTheme } from '../../../../constants/theme';
+import { useTheme } from '../../../../shared/constants/theme';
 import { ClientCard } from '../../../../features/clients/ClientCard';
 import { ClientFormSheet } from '../../../../features/clients/ClientFormSheet';
 import { useClients, useClientSearch } from '../../../../features/clients/hooks';

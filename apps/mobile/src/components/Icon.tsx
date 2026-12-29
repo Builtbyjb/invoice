@@ -3,8 +3,8 @@ import { SymbolView } from 'expo-symbols';
 import type { SymbolWeight } from 'expo-symbols';
 import type { StyleProp, ViewStyle } from 'react-native';
 
-import { SF_FALLBACKS, type IoniconName, type SFName } from '../constants/icons';
-import { useTheme } from '../constants/theme';
+import { SF_FALLBACKS, type IoniconName, type SFName } from '../shared/constants/icons';
+import { useTheme } from '../shared/constants/theme';
 
 type Props = {
   sf: SFName;

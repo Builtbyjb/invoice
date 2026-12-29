@@ -1,9 +1,9 @@
 import { Children, Fragment, isValidElement } from 'react';
 import { View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { useTheme } from '../constants/theme';
+import { useTheme } from '../shared/constants/theme';
 
-import { Text } from './Text';
+import { Text } from '../shared/components/Text';
 
 type Props = {
   header?: React.ReactNode;

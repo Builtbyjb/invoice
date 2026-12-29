@@ -1,14 +1,25 @@
 import { Schema as S, Effect } from "effect";
+import { ResponseSchema } from "./helpers";
 
-export const signinRequestSchema = S.Struct({
+export const TokenSchema = S.Struct({
+    accessToken: S.String
+})
+
+export const BaseResponseSchema = ResponseSchema(S.Null)
+
+export const TokenResponseSchema = ResponseSchema(TokenSchema)
+
+export const SigninRequestSchema = S.Struct({
+    // TODO: Validate email
     email: S.String,
 })
 
-export const otpRequestSchema = S.Struct({
+export const OTPRequestSchema = S.Struct({
     code: S.String
 })
 
-export const signupRequestSchema = S.Struct({
+
+export const SignupRequestSchema = S.Struct({
     firstname: S.String,
     lastname: S.String,
     email: S.String,
@@ -83,6 +94,42 @@ export const URLQuerySchema = S.Struct({
     size: S.Finite.pipe(S.withConstructorDefault(Effect.succeed(10))),
 });
 
+export const PaginationMetaSchema = S.Struct({
+    totalCount: S.Finite,
+    totalPages: S.Finite,
+    currentPage: S.Finite,
+    perPage: S.Finite,
+})
+
+export const PointSchema = S.Struct({
+    x: S.Finite,
+    y: S.Finite,
+})
+
+export const strokeSchema = S.Struct({
+    points: S.Array(PointSchema)
+})
+
+export enum NotificationKinds {
+    client = "client",
+    invoice = "invoice",
+    system = "system"
+}
+
+export const NotificationKindsSchema = S.Enum(NotificationKinds)
+
+export const AppNotificationSchema = S.Struct({
+    id: S.String,
+    title: S.String,
+    body: S.String,
+    kind: NotificationKindsSchema,
+    targetID: S.NullOr(S.String),
+    isRead: S.Boolean,
+    createdAt: S.Date
+})
+
+export const AppNotificationListSchema = S.Array(AppNotificationSchema)
+
 /*---------- Client Schemas -------- */
 export const ClientRequestSchema = S.Struct({
     name: S.NonEmptyString,
@@ -125,6 +172,20 @@ export enum InvoiceStatus {
     paid = "paid",
     overdue = "overdue",
 }
+
+export const InvoiceStatsSchema = S.Struct({
+    paidCount: S.Finite,
+    sentCount: S.Finite,
+    overdueCount: S.Finite,
+    draftCount: S.Finite,
+})
+
+export const MonthlyRevenueSchema = S.Struct({
+    month: S.String,
+    amount: S.Finite,
+})
+
+export const MonthlyRevenueListSchema = S.Array(MonthlyRevenueSchema)
 
 export const InvoiceStatusSchema = S.Enum(InvoiceStatus);
 
@@ -169,6 +230,13 @@ export const InvoiceSchema = S.Struct({
 export const InvoiceListSchema = S.Array(InvoiceSchema);
 
 /* Referral Schema */
+export const ReferralSchema = S.Struct({
+    totalReferrals: S.Finite,
+    activeReferrals: S.Finite,
+    totalEarnings: S.Finite,
+    payout: S.Finite,
+    referralCode: S.String
+})
 export const ReferralToggleRequestSchema = S.Struct({
     referralEnabled: S.Boolean
 })

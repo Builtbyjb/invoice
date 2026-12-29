@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 
-import type { SFName } from '../constants/icons';
-import { radii, withAlpha } from '../constants/theme';
+import type { SFName } from '../shared/constants/icons';
+import { radii, withAlpha } from '../shared/constants/theme';
 
 import { Icon } from './Icon';
 

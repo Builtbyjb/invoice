@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { tokenStore } from "../lib/auth/token-store";
+import { tokenStore } from "../stores/token-store";
 
 /** The JWT `preferredCurrency` claim, falling back to USD. `undefined` while loading. */
 export function usePreferredCurrency(): string | undefined {

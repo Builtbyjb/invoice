@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { RefreshControl, ScrollView, type ScrollViewProps } from 'react-native';
 
-import { useTheme } from '../constants/theme';
+import { useTheme } from '../shared/constants/theme';
 
 type Props = ScrollViewProps & {
   /** When provided, enables pull-to-refresh. */

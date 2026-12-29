@@ -1,9 +1,9 @@
 import { GlassView, isLiquidGlassAvailable } from 'expo-glass-effect';
 import { Pressable, View } from 'react-native';
 
-import { useTheme, withAlpha } from '../constants/theme';
+import { useTheme, withAlpha } from '../shared/constants/theme';
 
-import { Text } from './Text';
+import { Text } from '../shared/components/Text';
 
 type Props = {
   title: string;

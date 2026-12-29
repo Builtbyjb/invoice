@@ -3,11 +3,11 @@ import { useState } from 'react';
 import { Alert, ScrollView, View } from 'react-native';
 
 import { Avatar } from '../../../../components/Avatar';
-import { EmptyState } from '../../../../components/EmptyState';
+import { EmptyState } from '../../../../shared/components/EmptyState';
 import { HeaderButtonGroup, HeaderIconButton } from '../../../../components/HeaderIconButton';
 import { LoadingView } from '../../../../components/LoadingView';
-import { Text } from '../../../../components/Text';
-import { useTheme } from '../../../../constants/theme';
+import { Text } from '../../../../shared/components/Text';
+import { useTheme } from '../../../../shared/constants/theme';
 import { ClientFormSheet } from '../../../../features/clients/ClientFormSheet';
 import { useClient, useDeleteClient } from '../../../../features/clients/hooks';
 import { InfoRow } from '../../../../features/clients/InfoRow';

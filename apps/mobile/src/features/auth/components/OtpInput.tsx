@@ -1,9 +1,8 @@
 import { useRef, useState } from 'react';
 import { Pressable, TextInput, View } from 'react-native';
-
-import { Text } from '../../components/Text';
-import { radii, useTheme, withAlpha } from '../../constants/theme';
-import { OTP_LENGTH } from '../../schemas/auth';
+import { Text } from '../../../shared/components/Text';
+import { radii, useTheme, withAlpha } from '../../../shared/constants/theme';
+import { OTP_LENGTH } from '@invoice/shared';
 
 type Props = {
   value: string;
@@ -11,10 +10,8 @@ type Props = {
   autoFocus?: boolean;
 };
 
-/** Strips non-digits and caps the code at 8 digits (Swift onChange filter). */
 export const sanitizeOtp = (text: string) => text.replace(/\D/g, '').slice(0, OTP_LENGTH);
 
-/** Hidden TextInput overlaid by two groups of 4 digit boxes (port of ValidateOTPView). */
 export function OtpInput({ value, onChange, autoFocus = true }: Props) {
   const { colors } = useTheme();
   const inputRef = useRef<TextInput>(null);
@@ -31,8 +28,7 @@ export function OtpInput({ value, onChange, autoFocus = true }: Props) {
       borderWidth = 2;
     }
     return (
-      <View
-        key={index}
+      <View key={index}
         testID={`otp-box-${index}`}
         style={{
           flex: 1,

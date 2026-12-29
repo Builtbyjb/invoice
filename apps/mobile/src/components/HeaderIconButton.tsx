@@ -1,7 +1,7 @@
 import { ActivityIndicator, Pressable, View } from 'react-native';
 
-import type { SFName } from '../constants/icons';
-import { useTheme } from '../constants/theme';
+import type { SFName } from '../shared/constants/icons';
+import { useTheme } from '../shared/constants/theme';
 
 import { Icon } from './Icon';
 

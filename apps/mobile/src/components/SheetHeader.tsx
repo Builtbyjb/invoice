@@ -1,8 +1,8 @@
 import { View } from 'react-native';
 
-import { useTheme } from '../constants/theme';
+import { useTheme } from '../shared/constants/theme';
 
-import { Text } from './Text';
+import { Text } from '../shared/components/Text';
 
 type Props = {
   title: string;

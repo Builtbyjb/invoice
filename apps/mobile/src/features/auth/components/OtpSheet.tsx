@@ -1,25 +1,22 @@
-import { useState } from 'react';
-import { ActivityIndicator, Alert, Modal, Pressable, ScrollView, View } from 'react-native';
-
-import { PrimaryButton } from '../../components/PrimaryButton';
-import { SheetHeader } from '../../components/SheetHeader';
-import { Text } from '../../components/Text';
-import { TextButton } from '../../components/TextButton';
-import { useTheme } from '../../constants/theme';
-import { resendOtp, verifyOtp } from '../../lib/api/auth';
-import { errorMessage } from '../../lib/api/errors';
-import { OTP_LENGTH, otpFormSchema } from '../../schemas/auth';
-import { useAuthStore } from '../../stores/auth-store';
-
-import { OtpInput } from './OtpInput';
-import { formatCountdown, useCountdown } from './useCountdown';
+import { useState } from "react";
+import { ActivityIndicator, Alert, Modal, Pressable, ScrollView, View } from "react-native";
+import { PrimaryButton } from "@/components/PrimaryButton";
+import { SheetHeader } from "@/components/SheetHeader";
+import { Text } from "@/shared/components/Text";
+import { TextButton } from "@/components/TextButton";
+import { useTheme } from "@/shared/constants/theme";
+import { errorMessage } from "@/lib/api/errors";
+import { OTP_LENGTH, API, TokenResponseSchema, HTTPMethod, BaseResponseSchema } from "@invoice/shared";
+import { useAuthStore } from "@/stores/auth-store";
+import { OtpInput } from "./OtpInput";
+import { formatCountdown, useCountdown } from "../hooks/useCountdown";
+import { API_BASE_URL } from "@/lib/env";
 
 type Props = {
   visible: boolean;
   onClose: () => void;
 };
 
-/** Port of ValidateOTPView, presented as a page sheet from Sign In and Sign Up. */
 export function OtpSheet({ visible, onClose }: Props) {
   return (
     <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
@@ -30,41 +27,55 @@ export function OtpSheet({ visible, onClose }: Props) {
 
 function OtpContent({ onClose }: { onClose: () => void }) {
   const { colors } = useTheme();
-  const [code, setCode] = useState('');
+  const api = new API(API_BASE_URL);
+
+  const [code, setCode] = useState("");
   const [verifying, setVerifying] = useState(false);
   const [resending, setResending] = useState(false);
   const countdown = useCountdown(60);
   const complete = code.length === OTP_LENGTH;
 
   const verify = async () => {
-    const pending = useAuthStore.getState().pendingOtp;
-    const parsed = otpFormSchema.safeParse({ code });
-    if (!parsed.success) {
-      Alert.alert('Verification Failed', parsed.error.issues[0]?.message, [{ text: 'OK', style: 'cancel' }]);
-      return;
-    }
-    if (!pending) return;
+    const tempToken = useAuthStore.getState().tempToken;
+
+    if (!tempToken) return;
     setVerifying(true);
+
     try {
-      const token = await verifyOtp(parsed.data.code, pending.tempToken);
+      // verify OTP
+      const result = await api.fetch({
+        path: "/api/v1/auth/verify-otp",
+        method: HTTPMethod.POST,
+        schema: TokenResponseSchema,
+        body: { code },
+        authToken: tempToken,
+      });
+
       onClose();
-      // The root gate switches to the tabs once the state becomes `authenticated`.
-      await useAuthStore.getState().completeOtp(token);
+
+      await useAuthStore.getState().completeOtp(result.data);
     } catch (e) {
       setVerifying(false);
-      Alert.alert('Verification Failed', errorMessage(e), [{ text: 'OK', style: 'cancel' }]);
+      Alert.alert("Verification Failed", errorMessage(e), [{ text: "OK", style: "cancel" }]);
     }
   };
 
   const resend = async () => {
-    const pending = useAuthStore.getState().pendingOtp;
-    if (!pending) return;
+    const tempToken = useAuthStore.getState().tempToken;
+    if (!tempToken) return;
     setResending(true);
     try {
-      await resendOtp(pending.email);
+      // Resend OTP
+      await api.fetch({
+        path: "/api/v1/auth/resend-otp",
+        method: HTTPMethod.GET,
+        schema: BaseResponseSchema,
+        authToken: tempToken,
+      });
+
       countdown.restart();
     } catch (e) {
-      Alert.alert('Resend Failed', errorMessage(e), [{ text: 'OK', style: 'cancel' }]);
+      Alert.alert("Resend Failed", errorMessage(e), [{ text: "OK", style: "cancel" }]);
     } finally {
       setResending(false);
     }
@@ -72,9 +83,12 @@ function OtpContent({ onClose }: { onClose: () => void }) {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
-      <SheetHeader title="OTP Verification" left={<TextButton title="Cancel" onPress={onClose} testID="otp-cancel" />} />
+      <SheetHeader
+        title="OTP Verification"
+        left={<TextButton title="Cancel" onPress={onClose} testID="otp-cancel" />}
+      />
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 24, gap: 32 }}>
-        <View style={{ gap: 8, paddingTop: 16, alignItems: 'center' }}>
+        <View style={{ gap: 8, paddingTop: 16, alignItems: "center" }}>
           <Text variant="title2" weight="700">
             Verification Code
           </Text>
@@ -97,7 +111,7 @@ function OtpContent({ onClose }: { onClose: () => void }) {
           />
         </View>
 
-        <View style={{ alignItems: 'center', gap: 8 }}>
+        <View style={{ alignItems: "center", gap: 8 }}>
           {resending ? (
             <ActivityIndicator />
           ) : (

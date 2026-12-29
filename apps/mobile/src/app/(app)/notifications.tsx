@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { FlatList, View } from 'react-native';
 
 import { TextButton } from '../../components/TextButton';
-import { useTheme } from '../../constants/theme';
+import { useTheme } from '../../shared/constants/theme';
 import { openDeepLink } from '../../features/notifications/deep-link';
 import { NotificationRow } from '../../features/notifications/NotificationRow';
 import type { AppNotification } from '../../schemas/notification';

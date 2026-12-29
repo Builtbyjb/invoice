@@ -1,6 +1,6 @@
 import { Stack } from 'expo-router';
 
-import { stackScreenOptions, tabRootOptions } from '../../../../constants/navigation';
+import { stackScreenOptions, tabRootOptions } from '../../../../shared/constants/navigation';
 
 // Deep links to /invoices/[id] always get the list underneath.
 export const unstable_settings = { initialRouteName: 'index' };

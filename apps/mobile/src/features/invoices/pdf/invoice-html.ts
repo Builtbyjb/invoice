@@ -1,4 +1,4 @@
-import { lightColors } from "../../../constants/theme";
+import { lightColors } from "../../../shared/constants/theme";
 import { formatCurrency, formatDateAbbrev, formatPercent1, formatQty } from "../../../lib/format";
 import { computeTotals, lineTotal } from "../../../lib/invoice-math";
 import { fitTransform, parseSignature, strokesBounds, strokeToPath } from "../../../lib/signature";

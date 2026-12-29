@@ -1,6 +1,6 @@
 import { Stack } from 'expo-router';
 
-import { stackScreenOptions, tabRootOptions } from '../../../../constants/navigation';
+import { stackScreenOptions, tabRootOptions } from '../../../../shared/constants/navigation';
 
 export default function ReferralLayout() {
   return (

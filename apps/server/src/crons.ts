@@ -61,7 +61,7 @@ export async function invoiceNotify(env: ENV): Promise<any> {
 
 /* Creates a Paystack transfer recipient */
 export async function createPaystackRecipient(bankDetails: any, env: ENV): Promise<string | null> {
-    console.log(env.ENV)
+    console.log(env.ENV);
     try {
         const response = await fetch("https://api.paystack.co/transferrecipient", {
             method: "POST",
@@ -92,5 +92,5 @@ export async function createPaystackRecipient(bankDetails: any, env: ENV): Promi
 /* Handles referral rewards payout processing */
 export async function payout(env: ENV): Promise<any> {
     // TODO:
-    console.log(env.ENV)
+    console.log(env.ENV);
 }

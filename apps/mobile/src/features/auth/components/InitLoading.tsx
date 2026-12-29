@@ -1,10 +1,7 @@
 import { View } from 'react-native';
+import { useTheme } from '@/shared/constants/theme';
+import { Text } from '@/shared/components/Text';
 
-import { useTheme } from '../constants/theme';
-
-import { Text } from './Text';
-
-/** Port of InitLoadingView. */
 export function InitLoading() {
   const { colors } = useTheme();
   return (

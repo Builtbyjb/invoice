@@ -2,8 +2,8 @@ import { useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, TextInput, View } from 'react-native';
 
 import { Icon } from '../../components/Icon';
-import { Text } from '../../components/Text';
-import { radii, useTheme } from '../../constants/theme';
+import { Text } from '../../shared/components/Text';
+import { radii, useTheme } from '../../shared/constants/theme';
 import { useClientSearch } from '../clients/hooks';
 import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 import type { InvoiceClient } from '../../schemas/invoice';

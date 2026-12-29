@@ -1,8 +1,8 @@
 import { View } from 'react-native';
 
-import { useTheme } from '../constants/theme';
+import { useTheme } from '../shared/constants/theme';
 
-import { Text } from './Text';
+import { Text } from '../shared/components/Text';
 
 /** Placeholder screens (Help, Account, Payment, Legal, Subscriptions) as in the Swift app. */
 export function PlaceholderScreen({ title }: { title: string }) {

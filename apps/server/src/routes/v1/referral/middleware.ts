@@ -1,5 +1,5 @@
 import { createMiddleware } from "hono/factory"
-import { ENV } from "@/lib/types"
+import { ENV } from "@/lib"
 import { ReferralService } from "./service"
 import { getDB } from "@/db/utils"
 import { OrgRepository } from "../organization/repository"

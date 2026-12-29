@@ -5,18 +5,18 @@ import { useState } from 'react';
 import { Alert, Pressable, TextInput, View } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
-import { DateField } from '../../components/fields/DateField';
-import { firstError, useFieldError } from '../../components/fields/errors';
-import { FieldError } from '../../components/fields/FieldError';
-import { SelectField } from '../../components/fields/SelectField';
-import { useSchemaValid } from '../../components/fields/useSchemaValid';
+import { DateField } from '../../shared/components/fields/DateField';
+import { firstError, useFieldError } from '../../shared/components/fields/errors';
+import { FieldError } from '../../shared/components/fields/FieldError';
+import { SelectField } from '../../shared/components/fields/SelectField';
+import { useSchemaValid } from '../../shared/components/fields/useSchemaValid';
 import { FormRow, FormSection } from '../../components/FormSection';
 import { HeaderIconButton } from '../../components/HeaderIconButton';
 import { Icon } from '../../components/Icon';
 import { toOptions } from '../../components/SelectSheet';
-import { Text } from '../../components/Text';
+import { Text } from '../../shared/components/Text';
 import { currencies } from '../../constants/currencies';
-import { useTheme } from '../../constants/theme';
+import { useTheme } from '../../shared/constants/theme';
 import { ClientFormSheet } from '../clients/ClientFormSheet';
 import { errorMessage } from '../../lib/api/errors';
 import { toInvoiceRequest } from '../../lib/api/invoices';
@@ -473,24 +473,24 @@ function SignatureSection({ form, onDrawingChange }: { form: InvoiceFormApi; onD
             </FormRow>,
             ...(field.state.value.length > 0
               ? [
-                  <Pressable
-                    key="clear"
-                    testID="invoice-signature-clear"
-                    accessibilityRole="button"
-                    onPress={() => field.handleChange([])}
-                    style={({ pressed }) => ({
-                      flexDirection: 'row',
-                      alignItems: 'center',
-                      gap: 6,
-                      minHeight: 44,
-                      paddingHorizontal: 16,
-                      opacity: pressed ? 0.5 : 1,
-                    })}
-                  >
-                    <Icon sf="eraser" size={17} color={colors.red} />
-                    <Text color={colors.red}>Clear</Text>
-                  </Pressable>,
-                ]
+                <Pressable
+                  key="clear"
+                  testID="invoice-signature-clear"
+                  accessibilityRole="button"
+                  onPress={() => field.handleChange([])}
+                  style={({ pressed }) => ({
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    gap: 6,
+                    minHeight: 44,
+                    paddingHorizontal: 16,
+                    opacity: pressed ? 0.5 : 1,
+                  })}
+                >
+                  <Icon sf="eraser" size={17} color={colors.red} />
+                  <Text color={colors.red}>Clear</Text>
+                </Pressable>,
+              ]
               : []),
           ]}
         </FormSection>

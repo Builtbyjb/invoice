@@ -1,6 +1,6 @@
 import { Pressable, type StyleProp, type ViewStyle } from 'react-native';
 
-import { cardShadow, radii, useTheme } from '../constants/theme';
+import { cardShadow, radii, useTheme } from '../shared/constants/theme';
 
 type Props = {
   onPress: () => void;

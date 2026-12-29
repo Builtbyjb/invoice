@@ -13,6 +13,15 @@ import {
     UserUpdateRequestSchema,
     BusinessUpdateRequestSchema,
     FeedBackRequestSchema,
+    TokenSchema,
+    PaginationMetaSchema,
+    InvoiceStatsSchema,
+    MonthlyRevenueSchema,
+    NotificationKindsSchema,
+    AppNotificationSchema,
+    SignupRequestSchema,
+    TokenResponseSchema,
+    SigninRequestSchema,
 } from "../schemas";
 
 export type Invoice = S.Schema.Type<typeof InvoiceSchema>;
@@ -28,6 +37,35 @@ export type DashboardRevenueQuery = S.Schema.Type<typeof DashboardRevenueQuerySc
 export type UserUpdateRequest = S.Schema.Type<typeof UserUpdateRequestSchema>
 export type BusinessUpdateRequest = S.Schema.Type<typeof BusinessUpdateRequestSchema>
 export type FeedbackRequest = S.Schema.Type<typeof FeedBackRequestSchema>
+export type Token = S.Schema.Type<typeof TokenSchema>
+export type PaginationMetadata = S.Schema.Type<typeof PaginationMetaSchema>
+export type InvoiceStats = S.Schema.Type<typeof InvoiceStatsSchema>
+export type MonthlyRevenue = S.Schema.Type<typeof MonthlyRevenueSchema>
+export type NotificationKind = S.Schema.Type<typeof NotificationKindsSchema>
+export type AppNotification = S.Schema.Type<typeof AppNotificationSchema>
+export type SignupRequest = S.Schema.Type<typeof SignupRequestSchema>
+export type SigninRequest = S.Schema.Type<typeof SigninRequestSchema>
+export type TokenResponse = S.Schema.Type<typeof TokenResponseSchema>
+
+type JWTPayload = {
+    [key: string]: unknown;
+    exp?: number | undefined;
+    nbf?: number | undefined;
+    iat?: number | undefined;
+    iss?: string | undefined;
+    aud?: string | string[] | undefined;
+}
+
+export type BaseTokenPayload = {
+    userID: number;
+    email: string;
+    firstname: string;
+    currentOrgID: number;
+    organizationName?: string;
+    otp?: string;
+};
+
+export type TokenPayload = JWTPayload & BaseTokenPayload;
 
 export type InvoiceNumber = {
     currentNumber: number;
@@ -43,28 +81,9 @@ export type ReturnId = {
     id: number | undefined;
 };
 
-export type MonthlyRevenue = {
-    month: string;
-    amount: number;
-};
-
-export type InvoiceStats = {
-    paidCount: number;
-    sentCount: number;
-    overdueCount: number;
-    draftCount: number;
-};
-
 export type Dashboard = {
     stats: InvoiceStats;
     monthlyRevenues: MonthlyRevenue[];
-};
-
-export type PaginationMetadata = {
-    totalCount: number;
-    totalPages: number;
-    currentPage: number;
-    perPage: number;
 };
 
 export type QueryResult<T> = {
@@ -103,4 +122,9 @@ export type Setting = {
         city: string | null,
         country: string | null
     }
+}
+
+export type SelectOptions<T> = {
+    value: T,
+    label: string,
 }

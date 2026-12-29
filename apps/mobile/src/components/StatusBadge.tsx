@@ -1,9 +1,9 @@
 import { View } from 'react-native';
 
-import { useTheme, withAlpha, type ThemeColors } from '../constants/theme';
+import { useTheme, withAlpha, type ThemeColors } from '../shared/constants/theme';
 import type { InvoiceStatus } from '../schemas/invoice';
 
-import { Text } from './Text';
+import { Text } from '../shared/components/Text';
 
 export function statusColor(status: InvoiceStatus, colors: ThemeColors): string {
   switch (status) {

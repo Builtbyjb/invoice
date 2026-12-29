@@ -8,8 +8,8 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { InitLoading } from '../components/InitLoading';
-import { darkColors, lightColors, useTheme } from '../constants/theme';
+import { InitLoading } from '../features/auth/components/InitLoading';
+import { darkColors, lightColors, useTheme } from '../shared/constants/theme';
 import { queryClient, subscribeAppFocus } from '../lib/query/query-client';
 import { useAuthStore } from '../stores/auth-store';
 

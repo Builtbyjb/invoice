@@ -4,7 +4,7 @@ import { UserRepository } from "../user/respository";
 import { AuthContext } from "./middleware";
 import { otpTemplate } from "@/templates/util";
 import { fillTemplate } from "@/lib/utils";
-import type { TokenPayload, BaseTokenPayload } from "@/lib/types";
+import type { TokenPayload, BaseTokenPayload } from "@invoice/shared";
 import { verify, sign } from "hono/jwt";
 
 export class AuthService {
@@ -102,6 +102,11 @@ export class AuthService {
             const parsed = (await verify(accessToken, c.env.JWT_SECRET, "HS256")) as TokenPayload;
             c.env.KV_STORE.delete(AuthService.get_kv_refresh_token_id(parsed.userID))
         }
+    }
+
+    public async refreshToken(accessToken: string): Promise<string> {
+
+        return ""
     }
 
     private async sendOTPEmail(

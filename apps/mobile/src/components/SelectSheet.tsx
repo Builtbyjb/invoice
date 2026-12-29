@@ -2,11 +2,11 @@ import { useMemo, useState } from "react";
 import { FlatList, Modal, Pressable, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { radii, useTheme } from "../constants/theme";
+import { radii, useTheme } from "../shared/constants/theme";
 
 import { Icon } from "./Icon";
 import { SheetHeader } from "./SheetHeader";
-import { Text } from "./Text";
+import { Text } from "../shared/components/Text";
 import { TextButton } from "./TextButton";
 
 export type SelectOption<T extends string> = { value: T; label: string };
@@ -20,10 +20,6 @@ type Props<T extends string> = {
   onClose: () => void;
   searchable?: boolean;
 };
-
-export function toOptions<T extends string>(values: readonly T[], label: (v: T) => string = (v) => v) {
-  return values.map((value) => ({ value, label: label(value) }));
-}
 
 /** Modal list picker with optional search. Selecting an option closes the sheet. */
 export function SelectSheet<T extends string>({

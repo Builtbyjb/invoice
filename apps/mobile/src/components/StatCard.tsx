@@ -1,10 +1,10 @@
 import { View, type StyleProp, type ViewStyle } from 'react-native';
 
-import type { SFName } from '../constants/icons';
-import { radii, useTheme } from '../constants/theme';
+import type { SFName } from '../shared/constants/icons';
+import { radii, useTheme } from '../shared/constants/theme';
 
 import { IconTile } from './IconTile';
-import { Text } from './Text';
+import { Text } from '../shared/components/Text';
 
 type Props = {
   title: string;

@@ -1,34 +1,33 @@
+import { useState } from "react"
+import { Schema } from "effect";
 import { useForm } from "@tanstack/react-form";
 import { router } from "expo-router";
 import { View } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
-
-import { FormTextField } from "../../components/fields/bound";
-import { useFieldError } from "../../components/fields/errors";
-import { SelectField } from "../../components/fields/SelectField";
-import { toOptions } from "../../components/SelectSheet";
-import { PrimaryButton } from "../../components/PrimaryButton";
-import { Text } from "../../components/Text";
-import { TextButton } from "../../components/TextButton";
-import { countries } from "../../constants/countries";
-import { useTheme } from "../../constants/theme";
-import { OtpSheet } from "../../features/auth/OtpSheet";
-import { useStartOtp } from "../../features/auth/useStartOtp";
-import { signUp } from "../../lib/api/auth";
-import { signUpFormSchema, type SignUpFormValues } from "../../schemas/auth";
-
+import { FormTextField } from "@/shared/components/fields/bound";
+import { useFieldError } from "@/shared/components/fields/errors";
+import { SelectField } from "@/shared/components/fields/SelectField";
+import { PrimaryButton } from "@/components/PrimaryButton";
+import { Text } from "@/shared/components/Text";
+import { TextButton } from "@/components/TextButton";
+import { COUNTRIES, getCountryNames, toCountrySelectOptions } from "@invoice/shared";
+import { useTheme } from "@/shared/constants/theme";
+import { OtpSheet } from "@/features/auth/components/OtpSheet";
+import { API, HTTPMethod, SignupRequestSchema, TokenResponseSchema, type SignupRequest } from "@invoice/shared";
 import type { AnyFieldApi } from "@tanstack/react-form";
+import { API_BASE_URL } from "@/lib/env";
+import { useAuthStore } from "@/stores/auth-store";
 
-const countryOptions = toOptions(countries);
-
-/** Port of SignUpView. */
 export default function SignUpScreen() {
   const { colors } = useTheme();
-  const otp = useStartOtp("Sign Up Failed");
+  const [otpVisible, setOtpVisible] = useState(false);
 
-  const defaultValues: SignUpFormValues = {
-    firstName: "",
-    lastName: "",
+
+  const signupFormValidator = Schema.toStandardSchemaV1(SignupRequestSchema)
+
+  const defaultValues: SignupRequest = {
+    firstname: "",
+    lastname: "",
     email: "",
     businessName: "",
     country: "Canada",
@@ -37,10 +36,23 @@ export default function SignUpScreen() {
 
   const form = useForm({
     defaultValues,
-    validators: { onChange: signUpFormSchema, onSubmit: signUpFormSchema },
+    validators: { onChange: signupFormValidator, onSubmit: signupFormValidator },
     onSubmit: async ({ value }) => {
-      const parsed = signUpFormSchema.parse(value);
-      await otp.start(parsed.email, () => signUp(parsed));
+      try {
+        const api = new API(`${API_BASE_URL}/api/v1`)
+        const result = await api.fetch({
+          path: "/auth/signup",
+          method: HTTPMethod.POST,
+          schema: TokenResponseSchema,
+          body: value
+        })
+
+        useAuthStore.getState().beginOtp(result.data.accessToken)
+        setOtpVisible(true)
+
+      } catch (error) {
+        console.log(error)
+      }
     },
   });
 
@@ -56,7 +68,7 @@ export default function SignUpScreen() {
         </Text>
 
         <View style={{ gap: 12 }}>
-          <form.Field name="firstName">
+          <form.Field name="firstname">
             {(field) => (
               <FormTextField
                 field={field}
@@ -69,7 +81,7 @@ export default function SignUpScreen() {
               />
             )}
           </form.Field>
-          <form.Field name="lastName">
+          <form.Field name="lastname">
             {(field) => (
               <FormTextField
                 field={field}
@@ -141,12 +153,15 @@ export default function SignUpScreen() {
           <TextButton title="Already have an account? Sign In" onPress={() => router.replace("/sign-in")} />
         </View>
       </KeyboardAwareScrollView>
-      <OtpSheet visible={otp.otpVisible} onClose={otp.closeOtp} />
+      <OtpSheet visible={otpVisible} onClose={() => setOtpVisible(false)} />
     </>
   );
 }
 
 function CountryField({ field }: { field: AnyFieldApi }) {
+  const countryNames = getCountryNames(COUNTRIES)
+  const countryOptions = toCountrySelectOptions(countryNames)
+
   const error = useFieldError(field);
   return (
     <SelectField

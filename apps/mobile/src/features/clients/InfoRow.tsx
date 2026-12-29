@@ -1,9 +1,9 @@
 import { View } from 'react-native';
 
 import { Icon } from '../../components/Icon';
-import { Text } from '../../components/Text';
-import type { SFName } from '../../constants/icons';
-import { useTheme } from '../../constants/theme';
+import { Text } from '../../shared/components/Text';
+import type { SFName } from '../../shared/constants/icons';
+import { useTheme } from '../../shared/constants/theme';
 
 /** Port of InfoRow: blue icon, caption label, value ("—" when empty). */
 export function InfoRow({ icon, label, value }: { icon: SFName; label: string; value: string }) {

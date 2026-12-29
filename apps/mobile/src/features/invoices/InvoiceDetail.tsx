@@ -2,8 +2,8 @@ import { Fragment } from 'react';
 import { ScrollView, View } from 'react-native';
 
 import { statusColor } from '../../components/StatusBadge';
-import { Text } from '../../components/Text';
-import { lightCardShadow, radii, useTheme } from '../../constants/theme';
+import { Text } from '../../shared/components/Text';
+import { lightCardShadow, radii, useTheme } from '../../shared/constants/theme';
 import { formatCurrency, formatDateAbbrev, formatPercent1, formatQty } from '../../lib/format';
 import { computeTotals, lineTotal } from '../../lib/invoice-math';
 import { parseSignature } from '../../lib/signature';

@@ -3,8 +3,8 @@ import { View, type LayoutChangeEvent } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Svg, { Path } from 'react-native-svg';
 
-import { Text } from '../../components/Text';
-import { radii, useTheme } from '../../constants/theme';
+import { Text } from '../../shared/components/Text';
+import { radii, useTheme } from '../../shared/constants/theme';
 import { fitTransform, IDENTITY, strokesBounds, strokeToPath, type Transform } from '../../lib/signature';
 import type { Point, Stroke } from '../../schemas/invoice';
 

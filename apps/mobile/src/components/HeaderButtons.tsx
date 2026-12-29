@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { View } from 'react-native';
 
-import { useTheme } from '../constants/theme';
+import { useTheme } from '../shared/constants/theme';
 import { selectHasUnread, useNotificationStore } from '../stores/notification-store';
 
 import { HeaderButtonGroup, HeaderIconButton } from './HeaderIconButton';

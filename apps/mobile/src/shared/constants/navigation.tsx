@@ -1,6 +1,6 @@
 import type { NativeStackNavigationOptions } from 'expo-router';
 
-import { HeaderButtons } from '../components/HeaderButtons';
+import { HeaderButtons } from '../../components/HeaderButtons';
 
 /** Options for each tab's root screen: large title + Help/Notifications/Settings on the right. */
 export const tabRootOptions = (title: string): NativeStackNavigationOptions => ({

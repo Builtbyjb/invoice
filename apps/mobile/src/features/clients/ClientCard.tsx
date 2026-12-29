@@ -3,8 +3,8 @@ import { View } from 'react-native';
 import { Avatar } from '../../components/Avatar';
 import { Icon } from '../../components/Icon';
 import { ListCard } from '../../components/ListCard';
-import { Text } from '../../components/Text';
-import { useTheme } from '../../constants/theme';
+import { Text } from '../../shared/components/Text';
+import { useTheme } from '../../shared/constants/theme';
 import type { Client } from '../../schemas/client';
 
 /** "{city}, {country}" without a dangling comma when either is empty (rewrite plan §6 #15). */

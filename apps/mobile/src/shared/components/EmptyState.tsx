@@ -1,9 +1,7 @@
 import { Pressable, View, type StyleProp, type ViewStyle } from 'react-native';
-
 import { useTheme } from '../constants/theme';
 import type { SFName } from '../constants/icons';
-
-import { Icon } from './Icon';
+import { Icon } from '../../components/Icon';
 import { Text } from './Text';
 
 type Props = {

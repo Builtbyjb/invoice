@@ -2,12 +2,12 @@ import { useForm } from '@tanstack/react-form';
 import { Alert, Modal, TextInput, View } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
-import { FormInlineIconTextField } from '../../components/fields/bound';
-import { useSchemaValid } from '../../components/fields/useSchemaValid';
+import { FormInlineIconTextField } from '../../shared/components/fields/bound';
+import { useSchemaValid } from '../../shared/components/fields/useSchemaValid';
 import { FormSection } from '../../components/FormSection';
 import { HeaderIconButton } from '../../components/HeaderIconButton';
 import { SheetHeader } from '../../components/SheetHeader';
-import { useTheme } from '../../constants/theme';
+import { useTheme } from '../../shared/constants/theme';
 import { errorMessage } from '../../lib/api/errors';
 import { clientFormSchema, toClientFormValues, type Client } from '../../schemas/client';
 

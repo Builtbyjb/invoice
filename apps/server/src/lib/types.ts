@@ -1,5 +1,3 @@
-import type { JWTPayload } from "hono/utils/jwt/types";
-
 export type ENV = {
     DB: Hyperdrive;
     OTP_EMAIL: string;
@@ -20,14 +18,3 @@ export type ENV = {
     RATE_LIMITER: RateLimit;
     KV_STORE: KVNamespace;
 };
-
-export type BaseTokenPayload = {
-    userID: number;
-    email: string;
-    firstname: string;
-    currentOrgID: number;
-    organizationName?: string;
-    otp?: string;
-};
-
-export type TokenPayload = JWTPayload & BaseTokenPayload;

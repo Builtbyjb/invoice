@@ -1,8 +1,8 @@
 import { ActivityIndicator, Pressable, type StyleProp, type ViewStyle } from 'react-native';
 
-import { radii, typography, useTheme, withAlpha } from '../constants/theme';
+import { radii, typography, useTheme, withAlpha } from '../shared/constants/theme';
 
-import { Text } from './Text';
+import { Text } from '../shared/components/Text';
 
 type Props = {
   title: string;

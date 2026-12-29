@@ -3,11 +3,11 @@ import { Pressable, TextInput, View, type ViewStyle } from 'react-native';
 import { KeyboardStickyView } from 'react-native-keyboard-controller';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useTheme, withAlpha } from '../constants/theme';
+import { useTheme, withAlpha } from '../shared/constants/theme';
 import type { SearchToken } from '../stores/coordinator-store';
 
 import { Icon } from './Icon';
-import { Text } from './Text';
+import { Text } from '../shared/components/Text';
 
 type Props = {
   text: string;
